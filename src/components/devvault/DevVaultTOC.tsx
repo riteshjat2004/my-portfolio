@@ -96,11 +96,11 @@ export default function DevVaultTOC({ blocks, variant = "all" }: DevVaultTOCProp
     <>
       {/* Mobile Accordion */}
       {variant !== "desktop" && (
-        <div className="lg:hidden my-6 rounded-2xl border border-zinc-800 bg-zinc-950 p-4">
+        <div className="lg:hidden my-6 rounded-2xl border border-slate-200 bg-white dark:border-zinc-800 dark:bg-zinc-950 p-4 shadow-sm dark:shadow-none">
           <button
             type="button"
             onClick={() => setIsOpenMobile(!isOpenMobile)}
-            className="w-full flex items-center justify-between text-xs font-mono font-bold text-zinc-300 uppercase tracking-wider"
+            className="w-full flex items-center justify-between text-xs font-mono font-bold text-slate-700 dark:text-zinc-300 uppercase tracking-wider"
           >
             <span className="flex items-center gap-2">
               <span>📑</span>
@@ -110,7 +110,7 @@ export default function DevVaultTOC({ blocks, variant = "all" }: DevVaultTOCProp
           </button>
 
           {isOpenMobile && (
-            <nav className="mt-3 pt-3 border-t border-zinc-800 space-y-1.5 text-xs">
+            <nav className="mt-3 pt-3 border-t border-slate-200 dark:border-zinc-800 space-y-1.5 text-xs">
               {items.map((item) => (
                 <a
                   key={item.id}
@@ -118,14 +118,14 @@ export default function DevVaultTOC({ blocks, variant = "all" }: DevVaultTOCProp
                   onClick={(e) => scrollToSection(e, item.id)}
                   className={`block py-1 transition-colors ${
                     item.level === 4
-                      ? "pl-7 text-zinc-500 text-[11px]"
+                      ? "pl-7 text-slate-500 dark:text-zinc-500 text-[11px]"
                       : item.level === 3
-                      ? "pl-4 text-zinc-400"
-                      : "font-semibold text-zinc-200"
+                      ? "pl-4 text-slate-600 dark:text-zinc-400"
+                      : "font-semibold text-zinc-900 dark:text-zinc-200"
                   } ${
                     activeId === item.id
-                      ? "text-cyan-400 font-bold"
-                      : "hover:text-cyan-300"
+                      ? "text-cyan-600 dark:text-cyan-400 font-bold"
+                      : "hover:text-cyan-600 dark:hover:text-cyan-300"
                   }`}
                 >
                   {item.text}
@@ -139,20 +139,20 @@ export default function DevVaultTOC({ blocks, variant = "all" }: DevVaultTOCProp
       {/* Desktop Sticky Sidebar */}
       {variant !== "mobile" && (
         <aside className="hidden lg:block sticky top-28 space-y-3">
-          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-zinc-400 font-bold pb-2 border-b border-zinc-800/80">
+          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-zinc-400 font-bold pb-2 border-b border-slate-200 dark:border-zinc-800/80">
             <span>📑</span>
             <span>Table of Contents</span>
           </div>
 
-          <nav className="space-y-1 text-xs max-h-[70vh] overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-zinc-800">
+          <nav className="space-y-1 text-xs max-h-[70vh] overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-slate-300 dark:scrollbar-thumb-zinc-800">
             {items.map((item) => {
               const isActive = activeId === item.id;
               const indentClass =
                 item.level === 4
-                  ? "pl-8 text-[11px] text-zinc-500"
+                  ? "pl-8 text-[11px] text-slate-500 dark:text-zinc-500"
                   : item.level === 3
-                  ? "pl-5 text-xs text-zinc-400"
-                  : "pl-2 font-medium text-zinc-300";
+                  ? "pl-5 text-xs text-slate-600 dark:text-zinc-400"
+                  : "pl-2 font-medium text-slate-700 dark:text-zinc-300";
 
               return (
                 <a
@@ -162,8 +162,8 @@ export default function DevVaultTOC({ blocks, variant = "all" }: DevVaultTOCProp
                   title={item.text}
                   className={`group flex items-start py-1.5 transition-all duration-200 ${indentClass} ${
                     isActive
-                      ? "text-cyan-400 font-bold border-l-2 border-cyan-400 pl-3 bg-cyan-950/20 rounded-r-lg"
-                      : "hover:text-zinc-200 hover:translate-x-0.5"
+                      ? "text-cyan-700 dark:text-cyan-400 font-bold border-l-2 border-cyan-600 dark:border-cyan-400 pl-3 bg-cyan-50 dark:bg-cyan-950/20 rounded-r-lg"
+                      : "hover:text-zinc-950 dark:hover:text-zinc-200 hover:translate-x-0.5"
                   }`}
                 >
                   <span className="leading-snug break-words">{item.text}</span>

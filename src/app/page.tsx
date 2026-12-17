@@ -10,7 +10,7 @@ import Footer from "@/sections/footer/Footer";
 
 export default function Home() {
   return (
-    <main className="w-full min-h-screen bg-black text-white">
+    <main className="w-full min-h-screen bg-slate-50 text-zinc-950 dark:bg-black dark:text-white transition-colors duration-200">
       <Navbar />
       <Hero />
       <About />

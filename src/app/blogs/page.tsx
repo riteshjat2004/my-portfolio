@@ -32,18 +32,18 @@ export default async function BlogsPage() {
   const blogs = await getPublishedBlogs();
 
   return (
-    <div className="flex min-h-screen flex-col bg-black text-white">
+    <div className="flex min-h-screen flex-col bg-slate-50 text-zinc-950 dark:bg-black dark:text-white transition-colors duration-200">
       <Navbar />
       <main className="flex-1 mx-auto max-w-6xl w-full px-6 py-16">
-        <h1 className="mb-3 text-4xl sm:text-5xl font-bold tracking-tight text-white">
+        <h1 className="mb-3 text-4xl sm:text-5xl font-bold tracking-tight text-zinc-950 dark:text-white">
           Blogs
         </h1>
-        <p className="mb-12 text-zinc-400 max-w-2xl">
+        <p className="mb-12 text-slate-600 dark:text-zinc-400 max-w-2xl">
           Deep dives, tutorials, and engineering insights from projects, systems architecture, and web development.
         </p>
 
         {blogs.length === 0 ? (
-          <div className="rounded-2xl border border-zinc-800 bg-zinc-950/60 p-12 text-center text-zinc-400">
+          <div className="rounded-2xl border border-slate-200 bg-white p-12 text-center text-slate-500 shadow-sm dark:border-zinc-800 dark:bg-zinc-950/60 dark:text-zinc-400 dark:shadow-none">
             No articles published yet. Check back soon!
           </div>
         ) : (

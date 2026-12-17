@@ -79,7 +79,7 @@ export default function Contact() {
           subtitle="Contact"
         />
 
-        <div className="rounded-2xl border border-zinc-800 p-8">
+        <div className="rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-transparent dark:shadow-none p-8">
           <form
             onSubmit={handleSubmit}
             className="space-y-6"
@@ -106,7 +106,7 @@ export default function Contact() {
               required
               minLength={2}
               maxLength={100}
-              className="w-full rounded-xl border border-zinc-700 bg-zinc-900 p-4 text-white outline-none"
+              className="w-full rounded-xl border border-slate-300 bg-slate-50 p-4 text-zinc-900 placeholder-slate-400 focus:border-cyan-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white dark:placeholder-zinc-500 dark:focus:border-cyan-400 outline-none transition"
             />
 
             <input
@@ -118,7 +118,7 @@ export default function Contact() {
               }
               required
               maxLength={150}
-              className="w-full rounded-xl border border-zinc-700 bg-zinc-900 p-4 text-white outline-none"
+              className="w-full rounded-xl border border-slate-300 bg-slate-50 p-4 text-zinc-900 placeholder-slate-400 focus:border-cyan-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white dark:placeholder-zinc-500 dark:focus:border-cyan-400 outline-none transition"
             />
 
             <textarea
@@ -131,17 +131,17 @@ export default function Contact() {
               required
               minLength={10}
               maxLength={5000}
-              className="w-full rounded-xl border border-zinc-700 bg-zinc-900 p-4 text-white outline-none"
+              className="w-full rounded-xl border border-slate-300 bg-slate-50 p-4 text-zinc-900 placeholder-slate-400 focus:border-cyan-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white dark:placeholder-zinc-500 dark:focus:border-cyan-400 outline-none transition"
             />
 
             {success && (
-              <p className="text-green-400">
+              <p className="text-emerald-600 dark:text-green-400">
                 {success}
               </p>
             )}
 
             {error && (
-              <p className="text-red-400">
+              <p className="text-red-600 dark:text-red-400">
                 {error}
               </p>
             )}
@@ -149,7 +149,7 @@ export default function Contact() {
             <button
               type="submit"
               disabled={loading}
-              className="rounded-xl bg-cyan-400 px-6 py-3 font-medium text-black"
+              className="rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white dark:bg-cyan-400 dark:hover:bg-cyan-300 dark:text-black px-6 py-3 font-medium transition disabled:opacity-50"
             >
               {loading
                 ? "Sending..."

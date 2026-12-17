@@ -24,9 +24,11 @@ import {
   CartesianGrid,
   ResponsiveContainer,
 } from "recharts";
+import { useSiteTheme } from "@/context/ThemeContext";
 
 export default function AnalyticsPage() {
   const isAuthenticated = useProtectedRoute();
+  const { theme } = useSiteTheme();
   const [stats, setStats] =
     useState<AnalyticsStats | null>(null);
   const [liveUsers, setLiveUsers] =
@@ -107,7 +109,7 @@ export default function AnalyticsPage() {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-black p-10 text-white">
+      <main className="min-h-screen bg-slate-50 text-zinc-950 dark:bg-black p-10 dark:text-white transition-colors duration-200">
         <p>Loading analytics...</p>
       </main>
     );
@@ -115,7 +117,7 @@ export default function AnalyticsPage() {
 
   if (!stats) {
     return (
-      <main className="min-h-screen bg-black p-10 text-white">
+      <main className="min-h-screen bg-slate-50 text-zinc-950 dark:bg-black p-10 dark:text-white transition-colors duration-200">
         <p>
           Failed to load analytics data
         </p>
@@ -138,14 +140,17 @@ export default function AnalyticsPage() {
   // Get top 5 projects
   const topProjectsData = topProjects.slice(0, 5);
 
+  const gridStroke = theme === "dark" ? "#27272a" : "#e2e8f0";
+  const axisStroke = theme === "dark" ? "#71717a" : "#64748b";
+
   return (
-    <main className="min-h-screen bg-black p-10 text-white">
+    <main className="min-h-screen bg-slate-50 text-zinc-950 dark:bg-black p-10 dark:text-white transition-colors duration-200">
       <div>
         <h1 className="text-4xl font-bold">
           Analytics
         </h1>
 
-        <p className="mt-2 text-zinc-400">
+        <p className="mt-2 text-slate-600 dark:text-zinc-400">
           Portfolio metrics
         </p>
       </div>
@@ -153,9 +158,9 @@ export default function AnalyticsPage() {
       {/* Stat Cards */}
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
         {/* Metric: Live Online Presence */}
-        <div className="rounded-xl border border-emerald-500/30 bg-emerald-950/20 p-6 relative overflow-hidden backdrop-blur-md">
+        <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 dark:border-emerald-500/30 dark:bg-emerald-950/20 p-6 relative overflow-hidden backdrop-blur-md">
           <div className="flex items-center justify-between">
-            <p className="text-sm font-semibold text-emerald-400">
+            <p className="text-sm font-semibold text-emerald-700 dark:text-emerald-400">
               Online Right Now
             </p>
             <span className="flex h-2.5 w-2.5 relative" title="Real-time live presence">
@@ -165,21 +170,21 @@ export default function AnalyticsPage() {
           </div>
 
           <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-3xl font-extrabold text-white">
+            <span className="text-3xl font-extrabold text-zinc-950 dark:text-white">
               {liveUsers ? liveUsers.totalOnline : 1}
             </span>
-            <span className="text-xs font-mono font-medium text-emerald-400">active</span>
+            <span className="text-xs font-mono font-medium text-emerald-700 dark:text-emerald-400">active</span>
           </div>
 
-          <p className="mt-1 text-xs text-zinc-400">
+          <p className="mt-1 text-xs text-slate-600 dark:text-zinc-400">
             {liveUsers
               ? `${liveUsers.visitorsOnline} visitors • ${liveUsers.adminsOnline} admin (you)`
               : "Counting active users..."}
           </p>
         </div>
 
-        <div className="rounded-xl border border-zinc-800 p-6">
-          <p className="text-sm text-zinc-400">
+        <div className="rounded-xl border border-slate-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-transparent dark:shadow-none p-6">
+          <p className="text-sm text-slate-500 dark:text-zinc-400">
             Total Visitors
           </p>
 
@@ -188,8 +193,8 @@ export default function AnalyticsPage() {
           </p>
         </div>
 
-        <div className="rounded-xl border border-zinc-800 p-6">
-          <p className="text-sm text-zinc-400">
+        <div className="rounded-xl border border-slate-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-transparent dark:shadow-none p-6">
+          <p className="text-sm text-slate-500 dark:text-zinc-400">
             Unique Visitors
           </p>
 
@@ -198,8 +203,8 @@ export default function AnalyticsPage() {
           </p>
         </div>
 
-        <div className="rounded-xl border border-zinc-800 p-6">
-          <p className="text-sm text-zinc-400">
+        <div className="rounded-xl border border-slate-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-transparent dark:shadow-none p-6">
+          <p className="text-sm text-slate-500 dark:text-zinc-400">
             Resume Downloads
           </p>
 
@@ -208,8 +213,8 @@ export default function AnalyticsPage() {
           </p>
         </div>
 
-        <div className="rounded-xl border border-zinc-800 p-6">
-          <p className="text-sm text-zinc-400">
+        <div className="rounded-xl border border-slate-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-transparent dark:shadow-none p-6">
+          <p className="text-sm text-slate-500 dark:text-zinc-400">
             Contact Submissions
           </p>
 
@@ -220,7 +225,7 @@ export default function AnalyticsPage() {
       </div>
 
       {/* Daily Visitors Chart */}
-      <div className="mt-8 rounded-xl border border-zinc-800 p-6">
+      <div className="mt-8 rounded-xl border border-slate-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-transparent dark:shadow-none p-6">
         <h2 className="text-lg font-semibold">
           Daily Visitors (Last 7 Days)
         </h2>
@@ -234,20 +239,20 @@ export default function AnalyticsPage() {
               <LineChart data={dailyData}>
                 <CartesianGrid
                   strokeDasharray="3 3"
-                  stroke="#27272a"
+                  stroke={gridStroke}
                   vertical={false}
                 />
 
                 <XAxis
                   dataKey="date"
-                  stroke="#71717a"
+                  stroke={axisStroke}
                   style={{
                     fontSize: "12px",
                   }}
                 />
 
                 <YAxis
-                  stroke="#71717a"
+                  stroke={axisStroke}
                   style={{
                     fontSize: "12px",
                   }}
@@ -256,7 +261,7 @@ export default function AnalyticsPage() {
                 <Line
                   type="monotone"
                   dataKey="count"
-                  stroke="#06b6d4"
+                  stroke="#0891b2"
                   strokeWidth={2}
                   dot={false}
                   isAnimationActive={false}
@@ -265,14 +270,14 @@ export default function AnalyticsPage() {
             </ResponsiveContainer>
           </div>
         ) : (
-          <p className="mt-4 text-zinc-500">
+          <p className="mt-4 text-slate-500 dark:text-zinc-500">
             No data yet
           </p>
         )}
       </div>
 
       {/* Top Pages */}
-      <div className="mt-8 rounded-xl border border-zinc-800 p-6">
+      <div className="mt-8 rounded-xl border border-slate-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-transparent dark:shadow-none p-6">
         <h2 className="text-lg font-semibold">
           Top Pages
         </h2>
@@ -284,14 +289,14 @@ export default function AnalyticsPage() {
                 key={index}
                 className="flex items-center justify-between"
               >
-                <span className="text-sm text-zinc-300">
+                <span className="text-sm text-slate-700 dark:text-zinc-300">
                   {page.page}
                 </span>
 
                 <div className="flex items-center gap-3">
-                  <div className="h-2 w-24 bg-zinc-800 rounded">
+                  <div className="h-2 w-24 bg-slate-200 dark:bg-zinc-800 rounded">
                     <div
-                      className="h-full bg-cyan-500 rounded"
+                      className="h-full bg-cyan-600 dark:bg-cyan-500 rounded"
                       style={{
                         width: `${
                           (page.views /
@@ -306,7 +311,7 @@ export default function AnalyticsPage() {
                     />
                   </div>
 
-                  <span className="w-8 text-right text-sm font-medium text-cyan-400">
+                  <span className="w-8 text-right text-sm font-medium text-cyan-600 dark:text-cyan-400">
                     {page.views}
                   </span>
                 </div>
@@ -314,14 +319,14 @@ export default function AnalyticsPage() {
             ))}
           </div>
         ) : (
-          <p className="mt-4 text-zinc-500">
+          <p className="mt-4 text-slate-500 dark:text-zinc-500">
             No data yet
           </p>
         )}
       </div>
 
       {/* Top Projects */}
-      <div className="mt-8 rounded-xl border border-zinc-800 p-6">
+      <div className="mt-8 rounded-xl border border-slate-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-transparent dark:shadow-none p-6">
         <h2 className="text-lg font-semibold">
           Project Engagement
         </h2>
@@ -333,14 +338,14 @@ export default function AnalyticsPage() {
                 key={index}
                 className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
               >
-                <span className="text-sm text-zinc-300 break-words">
+                <span className="text-sm text-slate-700 dark:text-zinc-300 break-words">
                   {getProjectName(project.projectId)}
                 </span>
 
                 <div className="flex items-center gap-3">
-                  <div className="h-2 w-24 bg-zinc-800 rounded">
+                  <div className="h-2 w-24 bg-slate-200 dark:bg-zinc-800 rounded">
                     <div
-                      className="h-full bg-cyan-500 rounded"
+                      className="h-full bg-cyan-600 dark:bg-cyan-500 rounded"
                       style={{
                         width: `${
                           (project.clicks /
@@ -355,7 +360,7 @@ export default function AnalyticsPage() {
                     />
                   </div>
 
-                  <span className="w-8 text-right text-sm font-medium text-cyan-400">
+                  <span className="w-8 text-right text-sm font-medium text-cyan-600 dark:text-cyan-400">
                     {project.clicks}
                   </span>
                 </div>
@@ -363,7 +368,7 @@ export default function AnalyticsPage() {
             ))}
           </div>
         ) : (
-          <p className="mt-4 text-zinc-500">
+          <p className="mt-4 text-slate-500 dark:text-zinc-500">
             No data yet
           </p>
         )}

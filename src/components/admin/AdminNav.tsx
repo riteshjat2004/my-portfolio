@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { logoutUser } from "@/api/authApi";
+import { useSiteTheme } from "@/context/ThemeContext";
 
 const adminNavLinks = [
   { label: "Dashboard", href: "/admin/dashboard" },
@@ -13,11 +14,13 @@ const adminNavLinks = [
   { label: "Messages", href: "/admin/contact" },
   { label: "Analytics", href: "/admin/analytics" },
   { label: "Resume", href: "/admin/resume" },
+  { label: "Settings", href: "/admin/settings" },
 ];
 
 export default function AdminNav() {
   const pathname = usePathname();
   const router = useRouter();
+  const { theme } = useSiteTheme();
   const [loggingOut, setLoggingOut] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -39,19 +42,19 @@ export default function AdminNav() {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-zinc-800 bg-zinc-950/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 w-full border-b border-slate-200 bg-white/90 dark:border-zinc-800 dark:bg-zinc-950/90 backdrop-blur-md transition-colors duration-200">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 h-16">
         <div className="flex items-center gap-6">
           <Link
             href="/admin/dashboard"
-            className="flex items-center gap-2 font-bold tracking-tight text-white hover:text-cyan-400 transition"
+            className="flex items-center gap-2 font-bold tracking-tight text-zinc-950 hover:text-cyan-600 dark:text-white dark:hover:text-cyan-400 transition"
           >
-            <span className="h-2 w-2 rounded-full bg-cyan-400 animate-pulse" />
+            <span className="h-2 w-2 rounded-full bg-cyan-600 dark:bg-cyan-400 animate-pulse" />
             <span className="text-base sm:text-lg">Admin Console</span>
           </Link>
 
           {/* Desktop links */}
-          <nav className="hidden md:flex items-center gap-1">
+          <nav className="hidden lg:flex items-center gap-1">
             {adminNavLinks.map((link) => {
               const isActive =
                 pathname === link.href ||
@@ -63,8 +66,8 @@ export default function AdminNav() {
                   href={link.href}
                   className={`rounded-lg px-3 py-1.5 text-xs sm:text-sm font-medium transition ${
                     isActive
-                      ? "bg-zinc-800 text-cyan-400 border border-zinc-700/60"
-                      : "text-zinc-400 hover:bg-zinc-900 hover:text-zinc-200"
+                      ? "bg-cyan-50 text-cyan-700 border border-cyan-200 dark:bg-zinc-800 dark:text-cyan-400 dark:border-zinc-700/60"
+                      : "text-slate-600 hover:bg-slate-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-200"
                   }`}
                 >
                   {link.label}
@@ -75,12 +78,21 @@ export default function AdminNav() {
         </div>
 
         {/* Right side actions */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
+          <Link
+            href="/admin/settings"
+            title="Manage global site theme"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-100 px-2.5 py-1.5 text-xs font-mono font-medium text-slate-700 hover:border-cyan-500/40 hover:text-cyan-700 dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-300 dark:hover:border-cyan-500/40 dark:hover:text-cyan-400 transition"
+          >
+            <span>{theme === "light" ? "☀️" : "🌙"}</span>
+            <span className="capitalize">{theme}</span>
+          </Link>
+
           <Link
             href="/"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center gap-1 text-xs font-medium text-zinc-400 hover:text-cyan-400 transition py-1.5 px-3 rounded-lg border border-zinc-800 hover:border-zinc-700 bg-zinc-900/50"
+            className="hidden sm:inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-cyan-600 dark:text-zinc-400 dark:hover:text-cyan-400 transition py-1.5 px-3 rounded-lg border border-slate-200 bg-white hover:border-slate-300 dark:border-zinc-800 dark:hover:border-zinc-700 dark:bg-zinc-900/50"
           >
             Live Site
             <svg
@@ -101,7 +113,7 @@ export default function AdminNav() {
           <button
             onClick={handleLogout}
             disabled={loggingOut}
-            className="rounded-lg bg-red-600/80 hover:bg-red-600 px-3 py-1.5 text-xs font-semibold text-white transition disabled:opacity-50"
+            className="rounded-lg bg-red-600 hover:bg-red-700 dark:bg-red-600/80 dark:hover:bg-red-600 px-3 py-1.5 text-xs font-semibold text-white transition disabled:opacity-50"
           >
             {loggingOut ? "Exiting..." : "Logout"}
           </button>
@@ -109,7 +121,7 @@ export default function AdminNav() {
           {/* Mobile hamburger */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="md:hidden p-1.5 text-zinc-400 hover:text-white rounded-lg focus:outline-none"
+            className="lg:hidden p-1.5 text-slate-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white rounded-lg focus:outline-none"
             aria-label="Toggle admin navigation"
           >
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -125,7 +137,7 @@ export default function AdminNav() {
 
       {/* Mobile nav dropdown */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-zinc-800 bg-zinc-950 px-4 py-3 space-y-1">
+        <div className="lg:hidden border-t border-slate-200 bg-white dark:border-zinc-800 dark:bg-zinc-950 px-4 py-3 space-y-1">
           {adminNavLinks.map((link) => {
             const isActive =
               pathname === link.href ||
@@ -138,8 +150,8 @@ export default function AdminNav() {
                 onClick={() => setMobileOpen(false)}
                 className={`block rounded-lg px-3 py-2 text-sm font-medium ${
                   isActive
-                    ? "bg-zinc-800 text-cyan-400 font-semibold"
-                    : "text-zinc-400 hover:bg-zinc-900 hover:text-zinc-200"
+                    ? "bg-cyan-50 text-cyan-700 dark:bg-zinc-800 dark:text-cyan-400 font-semibold"
+                    : "text-slate-600 hover:bg-slate-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-200"
                 }`}
               >
                 {link.label}
@@ -150,7 +162,7 @@ export default function AdminNav() {
             href="/"
             target="_blank"
             onClick={() => setMobileOpen(false)}
-            className="block rounded-lg px-3 py-2 text-sm font-medium text-cyan-400/90 hover:bg-zinc-900"
+            className="block rounded-lg px-3 py-2 text-sm font-medium text-cyan-700 hover:bg-slate-100 dark:text-cyan-400/90 dark:hover:bg-zinc-900"
           >
             Live Portfolio ↗
           </Link>

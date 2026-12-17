@@ -1,9 +1,41 @@
 @import "tailwindcss";
-@import "highlight.js/styles/github-dark.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+:root,
+[data-theme="dark"] {
+  --background: #000000;
+  --foreground: #fafafa;
+  --surface-page: #000000;
+  --surface-elevated: #09090b;
+  --surface-card: rgb(9 9 11 / 0.72);
+  --surface-subtle: #18181b;
+  --border-default: #27272a;
+  --border-strong: #3f3f46;
+  --text-primary: #ffffff;
+  --text-secondary: #d4d4d8;
+  --text-muted: #a1a1aa;
+  --accent: #22d3ee;
+  --selection-bg: #22d3ee;
+  --selection-fg: #000000;
+}
+
+[data-theme="light"] {
+  --background: #f8fafc;
+  --foreground: #09090b;
+  --surface-page: #f8fafc;
+  --surface-elevated: #ffffff;
+  --surface-card: #ffffff;
+  --surface-subtle: #f1f5f9;
+  --border-default: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text-primary: #09090b;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --accent: #0891b2;
+  --selection-bg: #0891b2;
+  --selection-fg: #ffffff;
 }
 
 @theme inline {
@@ -13,28 +45,27 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: var(--background);
+  color: var(--foreground);
 }
 
 body {
-  background-color: #09090b;
-  color: #fafafa;
+  background-color: var(--background);
+  color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 ::selection {
-  background: #22d3ee;
-  color: black;
+  background: var(--selection-bg);
+  color: var(--selection-fg);
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
+/* ============================================================================
+   DevVault & Blog Markdown Prose (Dark + Light)
+   ============================================================================ */
 .devvault-markdown {
   margin-block: 1rem;
   min-width: 0;
@@ -46,6 +77,13 @@ html {
   color: #d4d4d8;
   font-size: 1rem;
   line-height: 1.8;
+}
+
+[data-theme="light"] .devvault-markdown {
+  border-color: #e2e8f0;
+  background: #ffffff;
+  color: #334155;
+  box-shadow: 0 1px 3px rgb(15 23 42 / 0.05);
 }
 
 .devvault-markdown > :first-child {
@@ -70,16 +108,33 @@ html {
   overflow-wrap: anywhere;
 }
 
+[data-theme="light"] .devvault-markdown h1,
+[data-theme="light"] .devvault-markdown h2,
+[data-theme="light"] .devvault-markdown h3,
+[data-theme="light"] .devvault-markdown h4,
+[data-theme="light"] .devvault-markdown h5,
+[data-theme="light"] .devvault-markdown h6 {
+  color: #0f172a;
+}
+
 .devvault-markdown h1 {
   border-bottom: 1px solid #3f3f46;
   padding-bottom: 0.45em;
   font-size: clamp(1.8rem, 4vw, 2.25rem);
 }
 
+[data-theme="light"] .devvault-markdown h1 {
+  border-bottom-color: #cbd5e1;
+}
+
 .devvault-markdown h2 {
   border-bottom: 1px solid #27272a;
   padding-bottom: 0.35em;
   font-size: clamp(1.5rem, 3vw, 1.8rem);
+}
+
+[data-theme="light"] .devvault-markdown h2 {
+  border-bottom-color: #e2e8f0;
 }
 
 .devvault-markdown h3 {
@@ -142,6 +197,15 @@ html {
   text-decoration-color: currentColor;
 }
 
+[data-theme="light"] .devvault-markdown a {
+  color: #0891b2;
+  text-decoration-color: rgb(8 145 178 / 0.45);
+}
+
+[data-theme="light"] .devvault-markdown a:hover {
+  color: #0e7490;
+}
+
 /* Shield badges and linked icons in Markdown */
 .devvault-markdown a:has(img) {
   text-decoration: none !important;
@@ -152,7 +216,7 @@ html {
 
 .devvault-markdown a:has(img):hover {
   transform: translateY(-1.5px);
-  filter: brightness(1.15);
+  filter: brightness(1.08);
 }
 
 .devvault-markdown p:has(> a:has(img)) {
@@ -170,9 +234,15 @@ html {
   background: #18181b;
   padding: 0.12em 0.4em;
   color: #a5f3fc;
-  font-family: var(--font-geist-mono), monospace;
+  font-family: var(--font-geist-mono), "Cascadia Code", "Cascadia Mono", Consolas, "SF Mono", Menlo, Monaco, "Courier New", monospace;
   font-size: 0.88em;
   overflow-wrap: anywhere;
+}
+
+[data-theme="light"] .devvault-markdown :not(pre) > code {
+  border-color: #cbd5e1;
+  background: #f1f5f9;
+  color: #0e7490;
 }
 
 .devvault-markdown pre {
@@ -187,15 +257,41 @@ html {
   font-size: 0.875rem;
   line-height: 1.7;
   tab-size: 2;
+  font-family: var(--font-geist-mono), "Cascadia Code", "Cascadia Mono", Consolas, "SF Mono", Menlo, Monaco, "Courier New", monospace;
+}
+
+[data-theme="light"] .devvault-markdown pre {
+  border-color: #e2e8f0;
+  background: #f8fafc;
+  color: #1e293b;
 }
 
 .devvault-markdown pre code {
   background: transparent;
   padding: 0;
   color: inherit;
-  font-family: var(--font-geist-mono), monospace;
+  font-family: inherit;
   font-size: inherit;
   overflow-wrap: normal;
+}
+
+/* ASCII & Unicode Box-Drawing Diagrams */
+.ascii-diagram {
+  line-height: 1.32 !important;
+  letter-spacing: 0 !important;
+  font-variant-ligatures: none !important;
+  font-feature-settings: "tnum" 1, "calt" 0 !important;
+}
+
+.ascii-sym {
+  display: inline-block;
+  width: 1ch;
+  max-width: 1ch;
+  min-width: 1ch;
+  text-align: center;
+  overflow: visible;
+  vertical-align: baseline;
+  line-height: 1;
 }
 
 .devvault-markdown blockquote {
@@ -205,6 +301,12 @@ html {
   background: rgb(8 145 178 / 0.08);
   padding: 0.25rem 1rem;
   color: #a1a1aa;
+}
+
+[data-theme="light"] .devvault-markdown blockquote {
+  border-left-color: #0891b2;
+  background: rgb(6 182 212 / 0.08);
+  color: #475569;
 }
 
 .devvault-markdown blockquote > :first-child {
@@ -219,6 +321,10 @@ html {
   margin-block: 2em;
   border: 0;
   border-top: 1px solid #3f3f46;
+}
+
+[data-theme="light"] .devvault-markdown hr {
+  border-top-color: #e2e8f0;
 }
 
 .devvault-markdown table {
@@ -237,14 +343,28 @@ html {
   text-align: left;
 }
 
+[data-theme="light"] .devvault-markdown th,
+[data-theme="light"] .devvault-markdown td {
+  border-color: #cbd5e1;
+}
+
 .devvault-markdown th {
   background: #18181b;
   color: #fafafa;
   font-weight: 600;
 }
 
+[data-theme="light"] .devvault-markdown th {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
 .devvault-markdown tr:nth-child(even) td {
   background: rgb(24 24 27 / 0.55);
+}
+
+[data-theme="light"] .devvault-markdown tr:nth-child(even) td {
+  background: rgb(248 250 252 / 0.85);
 }
 
 .devvault-markdown input[type="checkbox"] {
@@ -252,8 +372,180 @@ html {
   accent-color: #22d3ee;
 }
 
+[data-theme="light"] .devvault-markdown input[type="checkbox"] {
+  accent-color: #0891b2;
+}
+
 .devvault-markdown img {
   max-width: 100%;
   height: auto;
   border-radius: 0.625rem;
+}
+
+/* ============================================================================
+   Highlight.js Dual Theme (GitHub Dark / GitHub Light)
+   ============================================================================ */
+pre code.hljs {
+  display: block;
+  overflow-x: auto;
+  padding: 1em;
+}
+code.hljs {
+  padding: 3px 5px;
+}
+
+[data-theme="dark"] .hljs {
+  color: #c9d1d9;
+  background: #0d1117;
+}
+[data-theme="dark"] .hljs-doctag,
+[data-theme="dark"] .hljs-keyword,
+[data-theme="dark"] .hljs-meta .hljs-keyword,
+[data-theme="dark"] .hljs-template-tag,
+[data-theme="dark"] .hljs-template-variable,
+[data-theme="dark"] .hljs-type,
+[data-theme="dark"] .hljs-variable.language_ {
+  color: #ff7b72;
+}
+[data-theme="dark"] .hljs-title,
+[data-theme="dark"] .hljs-title.class_,
+[data-theme="dark"] .hljs-title.class_.inherited__,
+[data-theme="dark"] .hljs-title.function_ {
+  color: #d2a8ff;
+}
+[data-theme="dark"] .hljs-attr,
+[data-theme="dark"] .hljs-attribute,
+[data-theme="dark"] .hljs-literal,
+[data-theme="dark"] .hljs-meta,
+[data-theme="dark"] .hljs-number,
+[data-theme="dark"] .hljs-operator,
+[data-theme="dark"] .hljs-variable,
+[data-theme="dark"] .hljs-selector-attr,
+[data-theme="dark"] .hljs-selector-class,
+[data-theme="dark"] .hljs-selector-id {
+  color: #79c0ff;
+}
+[data-theme="dark"] .hljs-regexp,
+[data-theme="dark"] .hljs-string,
+[data-theme="dark"] .hljs-meta .hljs-string {
+  color: #a5d6ff;
+}
+[data-theme="dark"] .hljs-built_in,
+[data-theme="dark"] .hljs-symbol {
+  color: #ffa657;
+}
+[data-theme="dark"] .hljs-comment,
+[data-theme="dark"] .hljs-code,
+[data-theme="dark"] .hljs-formula {
+  color: #8b949e;
+}
+[data-theme="dark"] .hljs-name,
+[data-theme="dark"] .hljs-quote,
+[data-theme="dark"] .hljs-selector-tag,
+[data-theme="dark"] .hljs-selector-pseudo {
+  color: #7ee787;
+}
+[data-theme="dark"] .hljs-subst,
+[data-theme="dark"] .hljs-emphasis,
+[data-theme="dark"] .hljs-strong {
+  color: #c9d1d9;
+}
+[data-theme="dark"] .hljs-section {
+  color: #1f6feb;
+  font-weight: bold;
+}
+[data-theme="dark"] .hljs-bullet {
+  color: #f2cc60;
+}
+[data-theme="dark"] .hljs-emphasis {
+  font-style: italic;
+}
+[data-theme="dark"] .hljs-strong {
+  font-weight: bold;
+}
+[data-theme="dark"] .hljs-addition {
+  color: #aff5b4;
+  background-color: #033a16;
+}
+[data-theme="dark"] .hljs-deletion {
+  color: #ffdcd7;
+  background-color: #67060c;
+}
+
+[data-theme="light"] .hljs {
+  color: #24292e;
+  background: #f8fafc;
+}
+[data-theme="light"] .hljs-doctag,
+[data-theme="light"] .hljs-keyword,
+[data-theme="light"] .hljs-meta .hljs-keyword,
+[data-theme="light"] .hljs-template-tag,
+[data-theme="light"] .hljs-template-variable,
+[data-theme="light"] .hljs-type,
+[data-theme="light"] .hljs-variable.language_ {
+  color: #cf222e;
+}
+[data-theme="light"] .hljs-title,
+[data-theme="light"] .hljs-title.class_,
+[data-theme="light"] .hljs-title.class_.inherited__,
+[data-theme="light"] .hljs-title.function_ {
+  color: #8250df;
+}
+[data-theme="light"] .hljs-attr,
+[data-theme="light"] .hljs-attribute,
+[data-theme="light"] .hljs-literal,
+[data-theme="light"] .hljs-meta,
+[data-theme="light"] .hljs-number,
+[data-theme="light"] .hljs-operator,
+[data-theme="light"] .hljs-variable,
+[data-theme="light"] .hljs-selector-attr,
+[data-theme="light"] .hljs-selector-class,
+[data-theme="light"] .hljs-selector-id {
+  color: #0550ae;
+}
+[data-theme="light"] .hljs-regexp,
+[data-theme="light"] .hljs-string,
+[data-theme="light"] .hljs-meta .hljs-string {
+  color: #0a3069;
+}
+[data-theme="light"] .hljs-built_in,
+[data-theme="light"] .hljs-symbol {
+  color: #953800;
+}
+[data-theme="light"] .hljs-comment,
+[data-theme="light"] .hljs-code,
+[data-theme="light"] .hljs-formula {
+  color: #6e7781;
+}
+[data-theme="light"] .hljs-name,
+[data-theme="light"] .hljs-quote,
+[data-theme="light"] .hljs-selector-tag,
+[data-theme="light"] .hljs-selector-pseudo {
+  color: #116329;
+}
+[data-theme="light"] .hljs-subst,
+[data-theme="light"] .hljs-emphasis,
+[data-theme="light"] .hljs-strong {
+  color: #24292e;
+}
+[data-theme="light"] .hljs-section {
+  color: #0550ae;
+  font-weight: bold;
+}
+[data-theme="light"] .hljs-bullet {
+  color: #735c0f;
+}
+[data-theme="light"] .hljs-emphasis {
+  font-style: italic;
+}
+[data-theme="light"] .hljs-strong {
+  font-weight: bold;
+}
+[data-theme="light"] .hljs-addition {
+  color: #116329;
+  background-color: #dafbe1;
+}
+[data-theme="light"] .hljs-deletion {
+  color: #82071e;
+  background-color: #ffebe9;
 }

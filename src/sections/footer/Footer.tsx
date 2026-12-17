@@ -2,14 +2,14 @@ import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-zinc-800">
+    <footer className="border-t border-slate-200 dark:border-zinc-800 transition-colors duration-200">
       <div className="mx-auto max-w-6xl px-6 py-8">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-center gap-2 text-zinc-400">
+          <div className="flex items-center gap-2 text-slate-600 dark:text-zinc-400">
             <p>© 2026 Ritesh Jat. All rights reserved.</p>
             <Link
               href="/admin/login"
-              className="text-zinc-600 hover:text-cyan-400 transition ml-1 p-1 rounded hover:bg-zinc-800/50"
+              className="text-slate-400 hover:text-cyan-600 hover:bg-slate-100 dark:text-zinc-600 dark:hover:text-cyan-400 dark:hover:bg-zinc-800/50 transition ml-1 p-1 rounded"
               title="Admin Portal (or press Ctrl + Shift + A)"
               aria-label="Admin Portal"
             >
@@ -32,7 +32,7 @@ export default function Footer() {
           <div className="flex gap-6">
             <a
               href="https://github.com/riteshjat2004"
-              className="text-zinc-400 hover:text-cyan-400 transition"
+              className="text-slate-600 hover:text-cyan-600 dark:text-zinc-400 dark:hover:text-cyan-400 transition"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -41,7 +41,7 @@ export default function Footer() {
 
             <a
               href="https://www.linkedin.com/in/ritesh-jat-634837291"
-              className="text-zinc-400 hover:text-cyan-400 transition"
+              className="text-slate-600 hover:text-cyan-600 dark:text-zinc-400 dark:hover:text-cyan-400 transition"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -52,7 +52,7 @@ export default function Footer() {
               href="https://mail.google.com/mail/?view=cm&fs=1&to=link4riteshjat@gmail.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-zinc-400 hover:text-cyan-400 transition"
+              className="text-slate-600 hover:text-cyan-600 dark:text-zinc-400 dark:hover:text-cyan-400 transition"
               title="Compose email to link4riteshjat@gmail.com in Gmail"
             >
               Email

@@ -14,9 +14,9 @@ export default function Button({
 
   const variants = {
     primary:
-      "bg-cyan-400 text-black hover:bg-cyan-300",
+      "bg-cyan-600 text-white hover:bg-cyan-700 dark:bg-cyan-400 dark:text-black dark:hover:bg-cyan-300",
     secondary:
-      "border border-zinc-700 text-white hover:border-cyan-400 hover:text-cyan-400",
+      "border border-slate-300 text-zinc-900 hover:border-cyan-600 hover:text-cyan-600 dark:border-zinc-700 dark:text-white dark:hover:border-cyan-400 dark:hover:text-cyan-400",
   };
 
   return (

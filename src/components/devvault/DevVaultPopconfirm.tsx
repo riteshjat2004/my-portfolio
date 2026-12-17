@@ -71,10 +71,10 @@ export default function DevVaultPopconfirm({
     <div
       ref={containerRef}
       onClick={(e) => e.stopPropagation()}
-      className="inline-flex items-center gap-1.5 rounded-xl border border-red-500/50 bg-zinc-950 px-2.5 py-1 text-xs shadow-xl shadow-black animate-in fade-in zoom-in-95 duration-100 z-30"
+      className="inline-flex items-center gap-1.5 rounded-xl border border-red-300 bg-white dark:border-red-500/50 dark:bg-zinc-950 px-2.5 py-1 text-xs shadow-xl shadow-slate-900/15 dark:shadow-black animate-in fade-in zoom-in-95 duration-100 z-30"
     >
-      <span className="text-red-400 font-bold text-xs select-none">⚠️</span>
-      <span className="text-[11px] font-semibold text-zinc-200 select-none whitespace-nowrap">
+      <span className="text-red-500 dark:text-red-400 font-bold text-xs select-none">⚠️</span>
+      <span className="text-[11px] font-semibold text-zinc-800 dark:text-zinc-200 select-none whitespace-nowrap">
         {title}
       </span>
       <div className="flex items-center gap-1 ml-1">
@@ -90,7 +90,7 @@ export default function DevVaultPopconfirm({
           type="button"
           onClick={handleCancel}
           disabled={isProcessing}
-          className="rounded-md border border-zinc-800 bg-zinc-900 hover:bg-zinc-800 px-2 py-0.5 text-[11px] font-medium text-zinc-300 hover:text-white transition cursor-pointer"
+          className="rounded-md border border-slate-200 bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:bg-zinc-800 px-2 py-0.5 text-[11px] font-medium dark:text-zinc-300 dark:hover:text-white transition cursor-pointer"
         >
           {cancelLabel}
         </button>

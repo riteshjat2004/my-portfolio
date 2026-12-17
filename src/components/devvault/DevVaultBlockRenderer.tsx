@@ -24,237 +24,8 @@ import {
 } from "@/types/devvault";
 import DevVaultLightbox, { LightboxImage } from "./DevVaultLightbox";
 import DevVaultMermaid from "./DevVaultMermaid";
-import ReactMarkdown from "react-markdown";
-import rehypeHighlight from "rehype-highlight";
-import rehypeRaw from "rehype-raw";
-import rehypeSanitize, { defaultSchema } from "rehype-sanitize";
-import remarkGfm from "remark-gfm";
-import type { Element, Root } from "hast";
-import type { Options } from "rehype-sanitize";
-
-const devVaultSanitizeSchema: Options = {
-  ...defaultSchema,
-  attributes: {
-    ...defaultSchema.attributes,
-    "*": [
-      ...(defaultSchema.attributes?.["*"] || []),
-      "ariaAtomic",
-      "ariaAutoComplete",
-      "ariaBusy",
-      "ariaChecked",
-      "ariaColCount",
-      "ariaColIndex",
-      "ariaColSpan",
-      "ariaControls",
-      "ariaCurrent",
-      "ariaDescribedBy",
-      "ariaDescription",
-      "ariaDetails",
-      "ariaDisabled",
-      "ariaErrorMessage",
-      "ariaExpanded",
-      "ariaFlowTo",
-      "ariaHasPopup",
-      "ariaHidden",
-      "ariaInvalid",
-      "ariaKeyShortcuts",
-      "ariaLabel",
-      "ariaLabelledBy",
-      "ariaLevel",
-      "ariaLive",
-      "ariaModal",
-      "ariaMultiLine",
-      "ariaMultiSelectable",
-      "ariaOrientation",
-      "ariaOwns",
-      "ariaPlaceholder",
-      "ariaPosInSet",
-      "ariaPressed",
-      "ariaReadOnly",
-      "ariaRelevant",
-      "ariaRequired",
-      "ariaRoleDescription",
-      "ariaRowCount",
-      "ariaRowIndex",
-      "ariaRowSpan",
-      "ariaSelected",
-      "ariaSetSize",
-      "ariaSort",
-      "ariaValueMax",
-      "ariaValueMin",
-      "ariaValueNow",
-      "ariaValueText",
-      "className",
-      "data*",
-      "role",
-    ],
-    code: [...(defaultSchema.attributes?.code || []), "className"],
-    img: [
-      ...(defaultSchema.attributes?.img || []),
-      "className",
-      "loading",
-      "src",
-      "alt",
-      "title",
-    ],
-    iframe: [
-      "allow",
-      ["allowFullScreen", true],
-      "height",
-      "loading",
-      ["referrerPolicy", "no-referrer"],
-      ["sandbox", "allow-scripts", "allow-same-origin", "allow-presentation"],
-      "src",
-      "title",
-      "width",
-    ],
-    span: [...(defaultSchema.attributes?.span || []), "className"],
-  },
-  strip: [
-    ...(defaultSchema.strip || []),
-    "applet",
-    "base",
-    "embed",
-    "form",
-    "link",
-    "meta",
-    "object",
-    "style",
-  ],
-  tagNames: [...(defaultSchema.tagNames || []), "iframe", "mark", "img", "svg"],
-  protocols: {
-    ...defaultSchema.protocols,
-    href: ["http", "https", "mailto", "tel"],
-    src: ["http", "https", "data"],
-  },
-};
-
-function isAllowedEmbedUrl(value: string): boolean {
-  let url: URL;
-  try {
-    url = new URL(value);
-  } catch {
-    return false;
-  }
-
-  if (url.protocol !== "https:" || url.port) return false;
-
-  const isYoutube =
-    (url.hostname === "www.youtube.com" ||
-      url.hostname === "www.youtube-nocookie.com") &&
-    /^\/embed\/[A-Za-z0-9_-]+\/?$/.test(url.pathname);
-  const isVimeo =
-    url.hostname === "player.vimeo.com" &&
-    /^\/video\/\d+\/?$/.test(url.pathname);
-
-  return isYoutube || isVimeo;
-}
-
-function rehypeSecureEmbeds() {
-  return (tree: Root) => {
-    const secureEmbeds = (parent: Root | Element) => {
-      parent.children = parent.children.filter((child) => {
-        if (child.type !== "element") return true;
-        if (child.tagName === "iframe") {
-          const src = child.properties.src;
-          if (typeof src !== "string" || !isAllowedEmbedUrl(src)) {
-            return false;
-          }
-
-          child.properties = {
-            src,
-            title:
-              typeof child.properties.title === "string"
-                ? child.properties.title
-                : "Embedded video",
-            width: child.properties.width,
-            height: child.properties.height,
-            allow: "encrypted-media; fullscreen; picture-in-picture",
-            allowFullScreen: true,
-            loading: "lazy",
-            referrerPolicy: "no-referrer",
-            sandbox: [
-              "allow-scripts",
-              "allow-same-origin",
-              "allow-presentation",
-            ],
-          };
-        }
-
-        secureEmbeds(child);
-        return true;
-      });
-    };
-
-    secureEmbeds(tree);
-  };
-}
-
-function rehypeSafeExternalLinks() {
-  return (tree: Root) => {
-    const addSafeLinkAttributes = (parent: Root | Element) => {
-      for (const child of parent.children) {
-        if (child.type !== "element") continue;
-
-        if (child.tagName === "a" && typeof child.properties.href === "string") {
-          if (!child.properties.href.startsWith("#")) {
-            child.properties.target = "_blank";
-            child.properties.rel = ["noopener", "noreferrer"];
-          }
-        }
-
-        addSafeLinkAttributes(child);
-      }
-    };
-
-    addSafeLinkAttributes(tree);
-  };
-}
-
-function getMarkdownHeadingText(node: Element): string {
-  return node.children
-    .map((child) => {
-      if (child.type === "text") return child.value;
-      if (child.type === "element") return getMarkdownHeadingText(child);
-      return "";
-    })
-    .join("");
-}
-
-function rehypeSlugHeadings() {
-  return (tree: Root) => {
-    const usedSlugs = new Set<string>();
-
-    const addHeadingIds = (node: Root | Element) => {
-      for (const child of node.children) {
-        if (child.type !== "element") continue;
-
-        if (/^h[1-6]$/.test(child.tagName)) {
-          const baseSlug = getMarkdownHeadingText(child)
-            .trim()
-            .toLowerCase()
-            .replace(/\s+/g, "-")
-            .replace(/[^\p{L}\p{N}_-]/gu, "");
-
-          let id = baseSlug;
-          let suffix = 0;
-          while (id && usedSlugs.has(id)) {
-            suffix += 1;
-            id = `${baseSlug}-${suffix}`;
-          }
-          if (id) {
-            usedSlugs.add(id);
-            child.properties.id = id;
-          }
-        }
-
-        addHeadingIds(child);
-      }
-    };
-
-    addHeadingIds(tree);
-  };
-}
+import MarkdownRenderer from "@/components/markdown/MarkdownRenderer";
+import { isBoxDrawingOrDiagram, formatMonospaceSymbols } from "@/utils/markdownUtils";
 
 interface DevVaultBlockRendererProps {
   blocks?: DevVaultBlock[] | string | Record<string, unknown> | null;
@@ -284,92 +55,8 @@ export function DevVaultProseText({
   );
 }
 
-function extractTextFromChildren(children: React.ReactNode): string {
-  if (typeof children === "string") return children;
-  if (typeof children === "number") return String(children);
-  if (Array.isArray(children)) {
-    return children.map(extractTextFromChildren).join("");
-  }
-  if (React.isValidElement(children)) {
-    return extractTextFromChildren((children.props as { children?: React.ReactNode }).children);
-  }
-  return "";
-}
-
 function DevVaultMarkdown({ markdown }: { markdown: string }) {
-  return (
-    <div className="devvault-markdown">
-      <ReactMarkdown
-        remarkPlugins={[remarkGfm]}
-        rehypePlugins={[
-          rehypeRaw,
-          rehypeSecureEmbeds,
-          rehypeHighlight,
-          [rehypeSanitize, devVaultSanitizeSchema],
-          rehypeSafeExternalLinks,
-          rehypeSlugHeadings,
-        ]}
-        components={{
-          pre({ children, ...props }) {
-            // Intercept mermaid blocks inside pre and render DevVaultMermaid directly without wrapping <pre>
-            if (React.isValidElement(children)) {
-              const childProps = children.props as {
-                className?: string;
-                children?: React.ReactNode;
-              };
-              if (childProps?.className?.includes("language-mermaid")) {
-                const chart = extractTextFromChildren(childProps.children);
-                return <DevVaultMermaid chart={chart} />;
-              }
-            }
-            return <pre {...props}>{children}</pre>;
-          },
-          code({ className, children, ...props }) {
-            const match = /language-(\w+)/.exec(className || "");
-            const lang = match ? match[1] : "";
-            if (lang === "mermaid") {
-              const chart = extractTextFromChildren(children);
-              return <DevVaultMermaid chart={chart} />;
-            }
-            return (
-              <code className={className} {...props}>
-                {children}
-              </code>
-            );
-          },
-          img({ src, alt, ...props }) {
-            const isBadge =
-              typeof src === "string" &&
-              (src.includes("shields.io") ||
-                src.includes("badge") ||
-                src.endsWith(".svg"));
-            return (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={typeof src === "string" ? src : ""}
-                alt={alt || "badge"}
-                loading={isBadge ? "eager" : "lazy"}
-                decoding="async"
-                className="inline-block max-w-full align-middle rounded"
-                {...props}
-              />
-            );
-          },
-          input: ({ checked }) => (
-            <input
-              type="checkbox"
-              checked={Boolean(checked)}
-              readOnly
-              tabIndex={-1}
-              aria-label={checked ? "Completed task" : "Incomplete task"}
-            />
-          ),
-        }}
-      >
-        {markdown}
-      </ReactMarkdown>
-    </div>
-  );
+  return <MarkdownRenderer content={markdown} />;
 }
 
 export default function DevVaultBlockRenderer({
@@ -417,7 +104,7 @@ export default function DevVaultBlockRenderer({
 
   return (
     <>
-      <div className="space-y-6 text-zinc-200">
+      <div className="space-y-6 text-slate-800 dark:text-zinc-200">
         {blockList.map((block, idx) => (
           <SingleBlockRenderer
             key={block.id || `block-${idx}`}
@@ -466,14 +153,14 @@ function SingleBlockRenderer({
         return (
           <h2
             id={slug || undefined}
-            className="group mt-10 mb-4 flex items-center gap-2 text-2xl sm:text-3xl font-extrabold text-white tracking-tight border-b border-zinc-800/80 pb-3 break-words scroll-mt-24"
+            className="group mt-10 mb-4 flex items-center gap-2 text-2xl sm:text-3xl font-extrabold text-zinc-950 dark:text-white tracking-tight border-b border-slate-200 dark:border-zinc-800/80 pb-3 break-words scroll-mt-24"
           >
-            <span className="text-cyan-400 font-mono text-lg select-none">#</span>
+            <span className="text-cyan-600 dark:text-cyan-400 font-mono text-lg select-none">#</span>
             <span className="flex-1">{text}</span>
             {slug && (
               <a
                 href={`#${slug}`}
-                className="opacity-0 group-hover:opacity-100 transition-opacity text-zinc-500 text-sm hover:text-cyan-400 ml-2"
+                className="opacity-0 group-hover:opacity-100 transition-opacity text-slate-400 dark:text-zinc-500 text-sm hover:text-cyan-600 dark:hover:text-cyan-400 ml-2"
                 aria-label="Link to section"
               >
                 #
@@ -486,14 +173,14 @@ function SingleBlockRenderer({
         return (
           <h3
             id={slug || undefined}
-            className="group mt-8 mb-3 flex items-center gap-2 text-xl sm:text-2xl font-bold text-white tracking-tight break-words scroll-mt-24"
+            className="group mt-8 mb-3 flex items-center gap-2 text-xl sm:text-2xl font-bold text-zinc-950 dark:text-white tracking-tight break-words scroll-mt-24"
           >
-            <span className="text-indigo-400 font-mono text-base select-none">##</span>
+            <span className="text-indigo-600 dark:text-indigo-400 font-mono text-base select-none">##</span>
             <span className="flex-1">{text}</span>
             {slug && (
               <a
                 href={`#${slug}`}
-                className="opacity-0 group-hover:opacity-100 transition-opacity text-zinc-500 text-xs hover:text-indigo-400 ml-2"
+                className="opacity-0 group-hover:opacity-100 transition-opacity text-slate-400 dark:text-zinc-500 text-xs hover:text-indigo-600 dark:hover:text-indigo-400 ml-2"
                 aria-label="Link to section"
               >
                 #
@@ -505,14 +192,14 @@ function SingleBlockRenderer({
       return (
         <h4
           id={slug || undefined}
-          className="group mt-6 mb-2 flex items-center gap-2 text-base sm:text-lg font-semibold text-zinc-200 tracking-wide break-words scroll-mt-24"
+          className="group mt-6 mb-2 flex items-center gap-2 text-base sm:text-lg font-semibold text-zinc-800 dark:text-zinc-200 tracking-wide break-words scroll-mt-24"
         >
-          <span className="text-purple-400 font-mono text-sm select-none">###</span>
+          <span className="text-purple-600 dark:text-purple-400 font-mono text-sm select-none">###</span>
           <span className="flex-1">{text}</span>
           {slug && (
             <a
               href={`#${slug}`}
-              className="opacity-0 group-hover:opacity-100 transition-opacity text-zinc-500 text-xs hover:text-purple-400 ml-2"
+              className="opacity-0 group-hover:opacity-100 transition-opacity text-slate-400 dark:text-zinc-500 text-xs hover:text-purple-600 dark:hover:text-purple-400 ml-2"
               aria-label="Link to section"
             >
               #
@@ -527,7 +214,7 @@ function SingleBlockRenderer({
       return (
         <DevVaultProseText
           as="p"
-          className="text-base sm:text-lg text-zinc-300 leading-relaxed font-normal max-w-prose"
+          className="text-base sm:text-lg text-slate-700 dark:text-zinc-300 leading-relaxed font-normal max-w-prose"
           content={data.text}
         />
       );
@@ -536,18 +223,18 @@ function SingleBlockRenderer({
     case "quote": {
       const data = (block.data || {}) as QuoteBlockData;
       return (
-        <blockquote className="my-6 border-l-4 border-cyan-500 bg-gradient-to-r from-cyan-950/20 to-transparent p-5 sm:p-6 rounded-r-2xl italic text-zinc-200">
+        <blockquote className="my-6 border-l-4 border-cyan-600 dark:border-cyan-500 bg-gradient-to-r from-cyan-50 dark:from-cyan-950/20 to-transparent p-5 sm:p-6 rounded-r-2xl italic text-slate-700 dark:text-zinc-200">
           <DevVaultProseText
             as="p"
             className="text-base sm:text-lg font-serif"
             content={data.text ? `“${data.text}”` : ""}
           />
           {(data.author || data.source) && (
-            <footer className="mt-3 text-xs sm:text-sm font-sans not-italic text-zinc-400 flex items-center gap-2">
-              <span className="text-cyan-400 font-bold">—</span>
-              <span className="font-semibold text-zinc-300">{data.author}</span>
+            <footer className="mt-3 text-xs sm:text-sm font-sans not-italic text-slate-500 dark:text-zinc-400 flex items-center gap-2">
+              <span className="text-cyan-600 dark:text-cyan-400 font-bold">—</span>
+              <span className="font-semibold text-slate-700 dark:text-zinc-300">{data.author}</span>
               {data.source && (
-                <span className="text-zinc-500">({data.source})</span>
+                <span className="text-slate-500 dark:text-zinc-500">({data.source})</span>
               )}
             </footer>
           )}
@@ -595,26 +282,26 @@ function SingleBlockRenderer({
     case "definition": {
       const data = (block.data || {}) as DefinitionBlockData;
       return (
-        <div className="my-5 rounded-2xl border border-indigo-500/30 bg-indigo-950/20 p-5 sm:p-6 backdrop-blur-md">
+        <div className="my-5 rounded-2xl border border-indigo-200 bg-indigo-50/70 dark:border-indigo-500/30 dark:bg-indigo-950/20 p-5 sm:p-6 backdrop-blur-md">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
               <span className="text-xl">📖</span>
-              <span className="text-xs font-mono font-semibold uppercase tracking-wider text-indigo-400">
+              <span className="text-xs font-mono font-semibold uppercase tracking-wider text-indigo-700 dark:text-indigo-400">
                 Terminology Definition
               </span>
             </div>
             {data.context && (
-              <span className="rounded-md bg-indigo-500/10 px-2 py-0.5 text-[11px] font-mono text-indigo-300 border border-indigo-500/20">
+              <span className="rounded-md bg-indigo-100 text-indigo-800 border border-indigo-200 dark:bg-indigo-500/10 px-2 py-0.5 text-[11px] font-mono dark:text-indigo-300 dark:border-indigo-500/20">
                 {data.context}
               </span>
             )}
           </div>
-          <div className="mt-3 text-xl font-extrabold text-white font-mono break-words">
+          <div className="mt-3 text-xl font-extrabold text-zinc-950 dark:text-white font-mono break-words">
             {data.term}
           </div>
           <DevVaultProseText
             as="p"
-            className="mt-2 text-sm sm:text-base text-zinc-300 leading-relaxed"
+            className="mt-2 text-sm sm:text-base text-slate-700 dark:text-zinc-300 leading-relaxed"
             content={data.definition}
           />
         </div>
@@ -624,24 +311,24 @@ function SingleBlockRenderer({
     case "concept": {
       const data = (block.data || {}) as ConceptBlockData;
       return (
-        <div className="my-6 rounded-3xl border border-cyan-500/30 bg-zinc-950/80 p-6 sm:p-7 shadow-lg shadow-cyan-950/20">
-          <div className="flex items-center gap-2 text-cyan-400 font-bold text-xs font-mono uppercase tracking-wider">
+        <div className="my-6 rounded-3xl border border-cyan-200 bg-white shadow-sm dark:border-cyan-500/30 dark:bg-zinc-950/80 p-6 sm:p-7 dark:shadow-lg dark:shadow-cyan-950/20">
+          <div className="flex items-center gap-2 text-cyan-700 dark:text-cyan-400 font-bold text-xs font-mono uppercase tracking-wider">
             <span>🧠</span>
             <span>Core Concept</span>
           </div>
-          <h3 className="mt-2 text-xl sm:text-2xl font-extrabold text-white break-words">
+          <h3 className="mt-2 text-xl sm:text-2xl font-extrabold text-zinc-950 dark:text-white break-words">
             {data.title}
           </h3>
           <DevVaultProseText
             as="p"
-            className="mt-3 text-sm sm:text-base text-zinc-300 leading-relaxed"
+            className="mt-3 text-sm sm:text-base text-slate-700 dark:text-zinc-300 leading-relaxed"
             content={data.explanation}
           />
           {data.analogy && (
-            <div className="mt-4 rounded-xl border border-amber-500/20 bg-amber-500/5 p-4 text-sm text-amber-200/90 flex gap-3">
+            <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-500/20 dark:bg-amber-500/5 p-4 text-sm dark:text-amber-200/90 flex gap-3">
               <span className="text-lg select-none">🎯</span>
               <div className="flex-1 min-w-0">
-                <strong className="block text-amber-400 font-semibold mb-1">
+                <strong className="block text-amber-700 dark:text-amber-400 font-semibold mb-1">
                   Mental Model / Analogy:
                 </strong>
                 <DevVaultProseText content={data.analogy} />
@@ -649,14 +336,14 @@ function SingleBlockRenderer({
             </div>
           )}
           {data.keyPoints && data.keyPoints.length > 0 && (
-            <div className="mt-4 pt-4 border-t border-zinc-800">
-              <span className="text-xs font-mono uppercase tracking-wider text-zinc-400 font-semibold block mb-2">
+            <div className="mt-4 pt-4 border-t border-slate-200 dark:border-zinc-800">
+              <span className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-zinc-400 font-semibold block mb-2">
                 Key Takeaways:
               </span>
-              <ul className="space-y-1.5 text-sm text-zinc-300">
+              <ul className="space-y-1.5 text-sm text-slate-700 dark:text-zinc-300">
                 {data.keyPoints.map((pt, i) => (
                   <li key={i} className="flex items-start gap-2">
-                    <span className="text-cyan-400 font-bold select-none">•</span>
+                    <span className="text-cyan-600 dark:text-cyan-400 font-bold select-none">•</span>
                     <DevVaultProseText as="span" content={pt} />
                   </li>
                 ))}
@@ -671,16 +358,16 @@ function SingleBlockRenderer({
       const data = (block.data || {}) as StepBlockData;
       return (
         <div className="my-6 relative pl-6 sm:pl-8 border-l-2 border-cyan-500/40">
-          <div className="absolute -left-4 top-0 flex h-8 w-8 items-center justify-center rounded-full bg-cyan-500 text-black font-extrabold text-sm shadow-md shadow-cyan-500/50">
+          <div className="absolute -left-4 top-0 flex h-8 w-8 items-center justify-center rounded-full bg-cyan-600 text-white dark:bg-cyan-500 dark:text-black font-extrabold text-sm shadow-md shadow-cyan-500/30 dark:shadow-cyan-500/50">
             {data.stepNumber || 1}
           </div>
           <div>
-            <h4 className="text-lg sm:text-xl font-bold text-white tracking-tight break-words">
+            <h4 className="text-lg sm:text-xl font-bold text-zinc-950 dark:text-white tracking-tight break-words">
               {data.title}
             </h4>
             <DevVaultProseText
               as="p"
-              className="mt-2 text-sm sm:text-base text-zinc-300 leading-relaxed"
+              className="mt-2 text-sm sm:text-base text-slate-700 dark:text-zinc-300 leading-relaxed"
               content={data.description}
             />
             {data.code && (
@@ -717,7 +404,7 @@ function SingleBlockRenderer({
       const data = (block.data || {}) as ImageBlockData;
       if (!data.url) return null;
       return (
-        <figure className="my-6 rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-950">
+        <figure className="my-6 rounded-2xl overflow-hidden border border-slate-200 bg-white dark:border-zinc-800 dark:bg-zinc-950">
           <DevVaultImageWithFallback
             url={data.url}
             caption={data.caption}
@@ -730,8 +417,8 @@ function SingleBlockRenderer({
             }
           />
           {data.caption && (
-            <figcaption className="p-3 text-center text-xs sm:text-sm text-zinc-400 bg-zinc-900/60 border-t border-zinc-800/80">
-              <span className="font-semibold text-zinc-300">Figure:</span> {data.caption}
+            <figcaption className="p-3 text-center text-xs sm:text-sm text-slate-600 bg-slate-50 border-t border-slate-200 dark:text-zinc-400 dark:bg-zinc-900/60 dark:border-zinc-800/80">
+              <span className="font-semibold text-slate-800 dark:text-zinc-300">Figure:</span> {data.caption}
             </figcaption>
           )}
         </figure>
@@ -754,7 +441,7 @@ function SingleBlockRenderer({
           {images.map((img, i) => (
             <figure
               key={img.id || i}
-              className="rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-950 flex flex-col justify-between"
+              className="rounded-2xl overflow-hidden border border-slate-200 bg-white dark:border-zinc-800 dark:bg-zinc-950 flex flex-col justify-between"
             >
               <DevVaultImageWithFallback
                 url={img.url}
@@ -763,7 +450,7 @@ function SingleBlockRenderer({
                 onClick={() => onOpenLightbox(lightboxPayload, i)}
               />
               {img.caption && (
-                <figcaption className="p-2.5 text-center text-xs text-zinc-400 bg-zinc-900/40 border-t border-zinc-800/60">
+                <figcaption className="p-2.5 text-center text-xs text-slate-600 bg-slate-50 border-t border-slate-200 dark:text-zinc-400 dark:bg-zinc-900/40 dark:border-zinc-800/60">
                   {img.caption}
                 </figcaption>
               )}
@@ -783,25 +470,25 @@ function SingleBlockRenderer({
           href={data.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="my-3 block group rounded-2xl border border-zinc-800 bg-zinc-950/70 p-4 transition hover:border-cyan-500/50 hover:bg-zinc-900/50"
+          className="my-3 block group rounded-2xl border border-slate-200 bg-white shadow-sm hover:border-cyan-500/50 hover:bg-slate-50 dark:border-zinc-800 dark:bg-zinc-950/70 dark:shadow-none dark:hover:border-cyan-500/50 dark:hover:bg-zinc-900/50 p-4 transition"
         >
           <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5 text-sm sm:text-base font-bold text-white group-hover:text-cyan-400 transition">
+            <div className="flex items-center gap-2.5 text-sm sm:text-base font-bold text-zinc-950 group-hover:text-cyan-600 dark:text-white dark:group-hover:text-cyan-400 transition">
               <span>🔗</span>
               <span>{data.title || data.url}</span>
             </div>
-            <span className="text-cyan-400 font-mono text-sm group-hover:translate-x-1 transition">
+            <span className="text-cyan-600 dark:text-cyan-400 font-mono text-sm group-hover:translate-x-1 transition">
               ↗
             </span>
           </div>
           {data.description && (
             <DevVaultProseText
               as="p"
-              className="mt-1 text-xs sm:text-sm text-zinc-400 pl-6"
+              className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-zinc-400 pl-6"
               content={data.description}
             />
           )}
-          <span className="mt-2 block text-[11px] font-mono text-zinc-500 pl-6 truncate">
+          <span className="mt-2 block text-[11px] font-mono text-slate-400 dark:text-zinc-500 pl-6 truncate">
             {data.url}
           </span>
         </a>
@@ -811,12 +498,12 @@ function SingleBlockRenderer({
     case "reference": {
       const data = (block.data || {}) as ReferenceBlockData;
       return (
-        <div className="my-2 rounded-xl border border-zinc-800/80 bg-zinc-950/40 px-4 py-3 text-xs sm:text-sm text-zinc-400 flex items-start gap-3">
-          <span className="text-zinc-500 font-mono font-bold select-none">[ref]</span>
+        <div className="my-2 rounded-xl border border-slate-200 bg-slate-50 dark:border-zinc-800/80 dark:bg-zinc-950/40 px-4 py-3 text-xs sm:text-sm text-slate-600 dark:text-zinc-400 flex items-start gap-3">
+          <span className="text-slate-400 dark:text-zinc-500 font-mono font-bold select-none">[ref]</span>
           <div className="flex-1 min-w-0">
-            <span className="font-semibold text-zinc-200 break-words">{data.title}</span>
+            <span className="font-semibold text-zinc-900 dark:text-zinc-200 break-words">{data.title}</span>
             {data.citation && (
-              <span className="block mt-0.5 text-zinc-400 italic break-words">
+              <span className="block mt-0.5 text-slate-500 dark:text-zinc-400 italic break-words">
                 {data.citation}
               </span>
             )}
@@ -825,7 +512,7 @@ function SingleBlockRenderer({
                 href={data.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-1 inline-flex items-center gap-1 text-[11px] font-mono text-cyan-400 hover:underline break-all"
+                className="mt-1 inline-flex items-center gap-1 text-[11px] font-mono text-cyan-600 dark:text-cyan-400 hover:underline break-all"
               >
                 <span>source link</span>
                 <span>↗</span>
@@ -839,15 +526,15 @@ function SingleBlockRenderer({
     case "related": {
       const data = (block.data || {}) as RelatedBlockData;
       return (
-        <div className="my-4 rounded-2xl border border-emerald-500/20 bg-emerald-950/10 p-4">
-          <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-400 font-semibold block mb-1">
+        <div className="my-4 rounded-2xl border border-emerald-200 bg-emerald-50/70 dark:border-emerald-500/20 dark:bg-emerald-950/10 p-4">
+          <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-700 dark:text-emerald-400 font-semibold block mb-1">
             Related Exploration
           </span>
-          <h4 className="text-base font-bold text-white break-words">{data.title}</h4>
+          <h4 className="text-base font-bold text-zinc-950 dark:text-white break-words">{data.title}</h4>
           {data.description && (
             <DevVaultProseText
               as="p"
-              className="mt-1 text-xs text-zinc-400"
+              className="mt-1 text-xs text-slate-600 dark:text-zinc-400"
               content={data.description}
             />
           )}
@@ -865,7 +552,7 @@ function SingleBlockRenderer({
     default:
       // Graceful fallback for unknown block types
       return (
-        <div className="my-3 rounded-xl border border-zinc-800/80 bg-zinc-950/40 p-3 text-xs text-zinc-500 font-mono">
+        <div className="my-3 rounded-xl border border-slate-200 bg-slate-50 dark:border-zinc-800/80 dark:bg-zinc-950/40 p-3 text-xs text-slate-500 dark:text-zinc-500 font-mono">
           [Custom block: {block.type}]
         </div>
       );
@@ -891,13 +578,13 @@ function DevVaultImageWithFallback({
 
   if (hasError) {
     return (
-      <div className="p-8 text-center bg-zinc-900/60 border border-zinc-800 rounded-xl my-2">
+      <div className="p-8 text-center bg-slate-100 border border-slate-200 dark:bg-zinc-900/60 dark:border-zinc-800 rounded-xl my-2">
         <span className="text-2xl block mb-2">🖼️</span>
-        <p className="text-xs font-mono text-zinc-400">
+        <p className="text-xs font-mono text-slate-600 dark:text-zinc-400">
           Visual illustration currently unavailable
         </p>
         {caption && (
-          <p className="mt-1 text-xs text-zinc-500 italic">Caption: {caption}</p>
+          <p className="mt-1 text-xs text-slate-500 dark:text-zinc-500 italic">Caption: {caption}</p>
         )}
       </div>
     );
@@ -906,7 +593,7 @@ function DevVaultImageWithFallback({
   return (
     <div
       onClick={onClick}
-      className="group/img relative w-full min-h-[200px] max-h-[500px] flex items-center justify-center bg-black/60 cursor-zoom-in overflow-hidden"
+      className="group/img relative w-full min-h-[200px] max-h-[500px] flex items-center justify-center bg-slate-100 dark:bg-black/60 cursor-zoom-in overflow-hidden"
       title="Click to view full-screen illustration"
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -941,11 +628,12 @@ function CodeBlockView({ data }: { data: CodeBlockData }) {
   };
 
   const lines = (data.code || "").split("\n");
+  const isDiagram = isBoxDrawingOrDiagram(data.code || "");
 
   return (
-    <div className="my-5 rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-950 shadow-xl">
+    <div className="my-5 rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:shadow-xl">
       {/* Code Header Bar */}
-      <div className="flex items-center justify-between px-4 py-2.5 bg-zinc-900/90 border-b border-zinc-800/80">
+      <div className="flex items-center justify-between px-4 py-2.5 bg-slate-100 border-b border-slate-200 dark:bg-zinc-900/90 dark:border-zinc-800/80">
         <div className="flex items-center gap-2">
           <div className="flex gap-1.5 select-none">
             <span className="h-3 w-3 rounded-full bg-red-500/70" />
@@ -953,29 +641,29 @@ function CodeBlockView({ data }: { data: CodeBlockData }) {
             <span className="h-3 w-3 rounded-full bg-green-500/70" />
           </div>
           {data.title ? (
-            <span className="text-xs font-mono text-zinc-300 font-medium ml-2">
+            <span className="text-xs font-mono text-slate-700 dark:text-zinc-300 font-medium ml-2">
               {data.title}
             </span>
           ) : (
-            <span className="text-xs font-mono uppercase tracking-wider text-zinc-400 ml-2">
+            <span className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-zinc-400 ml-2">
               {data.language || "code"}
             </span>
           )}
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="text-[11px] font-mono text-zinc-500 uppercase">
+          <span className="text-[11px] font-mono text-slate-500 dark:text-zinc-500 uppercase">
             {data.language || "text"}
           </span>
           <button
             onClick={handleCopy}
-            className="flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-800/80 px-2.5 py-1 text-xs font-mono text-zinc-300 transition hover:bg-zinc-700 hover:text-white"
+            className="flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-mono text-slate-700 transition hover:bg-slate-200 hover:text-zinc-950 dark:border-zinc-700 dark:bg-zinc-800/80 dark:text-zinc-300 dark:hover:bg-zinc-700 dark:hover:text-white"
             title="Copy code to clipboard"
           >
             {copied ? (
               <>
-                <span className="text-emerald-400">✓</span>
-                <span className="text-emerald-400">Copied</span>
+                <span className="text-emerald-600 dark:text-emerald-400">✓</span>
+                <span className="text-emerald-600 dark:text-emerald-400">Copied</span>
               </>
             ) : (
               <>
@@ -988,13 +676,23 @@ function CodeBlockView({ data }: { data: CodeBlockData }) {
       </div>
 
       {/* Code Body with Syntax Coloration */}
-      <div className="overflow-x-auto p-4 font-mono text-xs sm:text-sm leading-relaxed text-zinc-100">
+      <div
+        className={`overflow-x-auto p-4 font-mono text-xs sm:text-sm text-slate-800 dark:text-zinc-100 ${
+          isDiagram ? "ascii-diagram leading-[1.32] tracking-normal" : "leading-relaxed"
+        }`}
+        style={{
+          fontFamily:
+            'var(--font-geist-mono), "Cascadia Code", "Cascadia Mono", Consolas, "SF Mono", Menlo, Monaco, "Courier New", monospace',
+          fontVariantLigatures: "none",
+          letterSpacing: "0",
+        }}
+      >
         {data.showLineNumbers ? (
           <table className="w-full border-collapse">
             <tbody>
               {lines.map((line, idx) => (
-                <tr key={idx} className="hover:bg-zinc-900/30">
-                  <td className="w-10 select-none pr-4 text-right text-zinc-600 font-mono text-xs">
+                <tr key={idx} className="hover:bg-slate-200/40 dark:hover:bg-zinc-900/30">
+                  <td className="w-10 select-none pr-4 text-right text-slate-400 dark:text-zinc-600 font-mono text-xs">
                     {idx + 1}
                   </td>
                   <td className="whitespace-pre">
@@ -1005,7 +703,7 @@ function CodeBlockView({ data }: { data: CodeBlockData }) {
             </tbody>
           </table>
         ) : (
-          <pre className="whitespace-pre">
+          <pre className="whitespace-pre !bg-transparent !p-0 !m-0 !border-0 !overflow-visible">
             <code>
               {lines.map((line, idx) => (
                 <div key={idx}>
@@ -1028,7 +726,7 @@ function HighlightedLine({ line }: { line: string; language?: string }) {
 
   // Comments
   if (line.trim().startsWith("//") || line.trim().startsWith("#")) {
-    return <span className="text-zinc-500 italic">{line}</span>;
+    return <span className="text-slate-500 dark:text-zinc-500 italic">{formatMonospaceSymbols(line)}</span>;
   }
 
   // Keywords pattern
@@ -1053,33 +751,33 @@ function HighlightedLine({ line }: { line: string; language?: string }) {
       {tokens.map((token, i) => {
         if (KEYWORDS.has(token)) {
           return (
-            <span key={i} className="text-cyan-400 font-semibold">
+            <span key={i} className="text-cyan-700 dark:text-cyan-400 font-semibold">
               {token}
             </span>
           );
         }
         if (TYPES.has(token)) {
           return (
-            <span key={i} className="text-indigo-400">
+            <span key={i} className="text-indigo-700 dark:text-indigo-400">
               {token}
             </span>
           );
         }
         if (/^".*"$/.test(token) || /^'.*'$/.test(token) || /^`.*`$/.test(token)) {
           return (
-            <span key={i} className="text-emerald-300">
-              {token}
+            <span key={i} className="text-emerald-700 dark:text-emerald-300">
+              {formatMonospaceSymbols(token)}
             </span>
           );
         }
         if (/^\d+(\.\d+)?$/.test(token)) {
           return (
-            <span key={i} className="text-amber-300">
+            <span key={i} className="text-amber-700 dark:text-amber-300">
               {token}
             </span>
           );
         }
-        return <span key={i}>{token}</span>;
+        return <span key={i}>{formatMonospaceSymbols(token)}</span>;
       })}
     </span>
   );
@@ -1096,23 +794,23 @@ function CommandBlockView({ data }: { data: CommandBlockData }) {
   };
 
   return (
-    <div className="my-4 rounded-xl border border-zinc-800 bg-zinc-950 p-3 sm:p-4 font-mono">
+    <div className="my-4 rounded-xl border border-slate-200 bg-slate-50 dark:border-zinc-800 dark:bg-zinc-950 p-3 sm:p-4 font-mono">
       {data.description && (
         <DevVaultProseText
-          className="text-xs text-zinc-400 mb-2 font-sans"
+          className="text-xs text-slate-600 dark:text-zinc-400 mb-2 font-sans"
           content={data.description}
         />
       )}
       <div className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2 overflow-x-auto text-xs sm:text-sm text-cyan-300">
-          <span className="text-zinc-500 select-none font-bold">
+        <div className="flex items-center gap-2 overflow-x-auto text-xs sm:text-sm text-cyan-700 dark:text-cyan-300">
+          <span className="text-slate-400 dark:text-zinc-500 select-none font-bold">
             {data.cwd ? `${data.cwd} $` : "$"}
           </span>
           <span className="font-semibold">{data.command}</span>
         </div>
         <button
           onClick={handleCopy}
-          className="shrink-0 rounded-md border border-zinc-800 bg-zinc-900 px-2 py-1 text-xs text-zinc-400 hover:text-white transition"
+          className="shrink-0 rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-500 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:text-white transition"
           title="Copy command"
         >
           {copied ? "✓" : "📋"}
@@ -1124,16 +822,16 @@ function CommandBlockView({ data }: { data: CommandBlockData }) {
 
 function TerminalBlockView({ data }: { data: TerminalBlockData }) {
   return (
-    <div className="my-4 rounded-2xl overflow-hidden border border-zinc-800 bg-black font-mono">
-      <div className="flex items-center gap-1.5 px-4 py-2 bg-zinc-900/70 border-b border-zinc-800">
-        <span className="h-2.5 w-2.5 rounded-full bg-zinc-600" />
-        <span className="h-2.5 w-2.5 rounded-full bg-zinc-600" />
-        <span className="h-2.5 w-2.5 rounded-full bg-zinc-600" />
-        <span className="text-xs text-zinc-500 ml-2">Terminal Output</span>
+    <div className="my-4 rounded-2xl overflow-hidden border border-slate-300 dark:border-zinc-800 bg-slate-900 dark:bg-black font-mono shadow-sm">
+      <div className="flex items-center gap-1.5 px-4 py-2 bg-slate-800 dark:bg-zinc-900/70 border-b border-slate-700 dark:border-zinc-800">
+        <span className="h-2.5 w-2.5 rounded-full bg-slate-500 dark:bg-zinc-600" />
+        <span className="h-2.5 w-2.5 rounded-full bg-slate-500 dark:bg-zinc-600" />
+        <span className="h-2.5 w-2.5 rounded-full bg-slate-500 dark:bg-zinc-600" />
+        <span className="text-xs text-slate-400 dark:text-zinc-500 ml-2">Terminal Output</span>
       </div>
       <div className="p-4 text-xs sm:text-sm leading-relaxed text-emerald-400/90 whitespace-pre-wrap overflow-x-auto">
         {data.command && (
-          <div className="text-zinc-400 mb-2 font-bold">
+          <div className="text-slate-300 dark:text-zinc-400 mb-2 font-bold">
             $ {data.command}
           </div>
         )}
@@ -1148,30 +846,30 @@ function TableBlockView({ data }: { data: TableBlockData }) {
   const rows = data.rows || [];
 
   return (
-    <div className="my-6 overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950">
+    <div className="my-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:shadow-none">
       {data.caption && (
-        <div className="px-4 py-2.5 bg-zinc-900/70 border-b border-zinc-800 text-xs font-mono font-semibold text-zinc-400">
+        <div className="px-4 py-2.5 bg-slate-50 border-b border-slate-200 text-xs font-mono font-semibold text-slate-600 dark:bg-zinc-900/70 dark:border-zinc-800 dark:text-zinc-400">
           Table: {data.caption}
         </div>
       )}
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs sm:text-sm">
           {headers.length > 0 && (
-            <thead className="border-b border-zinc-800 bg-zinc-900/80 text-xs uppercase font-mono text-zinc-400">
+            <thead className="border-b border-slate-200 bg-slate-100 text-xs uppercase font-mono text-slate-600 dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-400">
               <tr>
                 {headers.map((h, i) => (
-                  <th key={i} className="px-4 py-3 font-semibold">
+                  <th key={i} className="px-4 py-3 font-semibold text-zinc-900 dark:text-zinc-300">
                     {h}
                   </th>
                 ))}
               </tr>
             </thead>
           )}
-          <tbody className="divide-y divide-zinc-800/60">
+          <tbody className="divide-y divide-slate-200 dark:divide-zinc-800/60">
             {rows.map((row, rIdx) => (
-              <tr key={rIdx} className="hover:bg-zinc-900/40 transition">
+              <tr key={rIdx} className="hover:bg-slate-50 dark:hover:bg-zinc-900/40 transition">
                 {row.map((cell, cIdx) => (
-                  <td key={cIdx} className="px-4 py-3 text-zinc-300">
+                  <td key={cIdx} className="px-4 py-3 text-slate-700 dark:text-zinc-300">
                     {cell}
                   </td>
                 ))}
@@ -1196,31 +894,31 @@ function CalloutBlockView({
     { border: string; bg: string; icon: string; titleColor: string; defaultTitle: string }
   > = {
     note: {
-      border: "border-cyan-500/40",
-      bg: "bg-cyan-950/20",
+      border: "border-cyan-200 dark:border-cyan-500/40",
+      bg: "bg-cyan-50/70 dark:bg-cyan-950/20",
       icon: "ℹ️",
-      titleColor: "text-cyan-400",
+      titleColor: "text-cyan-700 dark:text-cyan-400",
       defaultTitle: "Note",
     },
     tip: {
-      border: "border-emerald-500/40",
-      bg: "bg-emerald-950/20",
+      border: "border-emerald-200 dark:border-emerald-500/40",
+      bg: "bg-emerald-50/70 dark:bg-emerald-950/20",
       icon: "💡",
-      titleColor: "text-emerald-400",
+      titleColor: "text-emerald-700 dark:text-emerald-400",
       defaultTitle: "Pro Tip",
     },
     warning: {
-      border: "border-amber-500/40",
-      bg: "bg-amber-950/20",
+      border: "border-amber-200 dark:border-amber-500/40",
+      bg: "bg-amber-50/70 dark:bg-amber-950/20",
       icon: "⚠️",
-      titleColor: "text-amber-400",
+      titleColor: "text-amber-700 dark:text-amber-400",
       defaultTitle: "Warning",
     },
     important: {
-      border: "border-rose-500/40",
-      bg: "bg-rose-950/20",
+      border: "border-rose-200 dark:border-rose-500/40",
+      bg: "bg-rose-50/70 dark:bg-rose-950/20",
       icon: "🚨",
-      titleColor: "text-rose-400",
+      titleColor: "text-rose-700 dark:text-rose-400",
       defaultTitle: "Important",
     },
   };
@@ -1239,7 +937,7 @@ function CalloutBlockView({
       </div>
       <DevVaultProseText
         as="p"
-        className="mt-2 text-sm sm:text-base text-zinc-200 leading-relaxed pl-8"
+        className="mt-2 text-sm sm:text-base text-slate-800 dark:text-zinc-200 leading-relaxed pl-8"
         content={data.text}
       />
     </div>
@@ -1267,8 +965,8 @@ function ChecklistBlockView({
   };
 
   return (
-    <div className="my-5 rounded-2xl border border-zinc-800 bg-zinc-950/60 p-4 sm:p-5">
-      <span className="text-xs font-mono uppercase tracking-wider text-zinc-400 font-bold block mb-3">
+    <div className="my-5 rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-950/60 dark:shadow-none p-4 sm:p-5">
+      <span className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-zinc-400 font-bold block mb-3">
         Action Checklist
       </span>
       <div className="space-y-2.5">
@@ -1280,16 +978,18 @@ function ChecklistBlockView({
               key={key}
               onClick={() => toggle(key)}
               className={`flex items-start gap-3 p-2 rounded-xl transition cursor-pointer select-none ${
-                isDone ? "bg-emerald-950/10 text-zinc-500" : "hover:bg-zinc-900 text-zinc-200"
+                isDone
+                  ? "bg-emerald-50 text-slate-500 dark:bg-emerald-950/10 dark:text-zinc-500"
+                  : "hover:bg-slate-100 text-slate-800 dark:hover:bg-zinc-900 dark:text-zinc-200"
               }`}
             >
               <input
                 type="checkbox"
                 checked={isDone}
                 onChange={() => toggle(key)}
-                className="mt-1 h-4 w-4 rounded border-zinc-700 bg-zinc-800 text-emerald-400 focus:ring-0 cursor-pointer"
+                className="mt-1 h-4 w-4 rounded border-slate-300 bg-white text-emerald-600 dark:border-zinc-700 dark:bg-zinc-800 dark:text-emerald-400 focus:ring-0 cursor-pointer"
               />
-              <span className={`text-sm sm:text-base break-words ${isDone ? "line-through text-zinc-500" : ""}`}>
+              <span className={`text-sm sm:text-base break-words ${isDone ? "line-through text-slate-400 dark:text-zinc-500" : ""}`}>
                 {item.text}
               </span>
             </label>

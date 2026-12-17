@@ -105,17 +105,17 @@ export default async function DevVaultTopicPage({ params }: PageProps) {
   const formattedDate = formatDate(content.updatedAt || content.createdAt);
 
   const difficultyColors: Record<string, string> = {
-    beginner: "text-emerald-400 border-emerald-500/30 bg-emerald-500/10",
-    intermediate: "text-amber-400 border-amber-500/30 bg-amber-500/10",
-    advanced: "text-purple-400 border-purple-500/30 bg-purple-500/10",
+    beginner: "text-emerald-700 border-emerald-200 bg-emerald-50 dark:text-emerald-400 dark:border-emerald-500/30 dark:bg-emerald-500/10",
+    intermediate: "text-amber-700 border-amber-200 bg-amber-50 dark:text-amber-400 dark:border-amber-500/30 dark:bg-amber-500/10",
+    advanced: "text-purple-700 border-purple-200 bg-purple-50 dark:text-purple-400 dark:border-purple-500/30 dark:bg-purple-500/10",
   };
 
   const diffClass =
     difficultyColors[content.difficulty || "intermediate"] ||
-    "text-zinc-400 border-zinc-700 bg-zinc-800";
+    "text-slate-600 border-slate-200 bg-slate-100 dark:text-zinc-400 dark:border-zinc-700 dark:bg-zinc-800";
 
   return (
-    <div className="flex min-h-screen flex-col bg-black text-white selection:bg-cyan-500/20 selection:text-cyan-300">
+    <div className="flex min-h-screen flex-col bg-slate-50 text-zinc-950 dark:bg-black dark:text-white transition-colors duration-200">
       <style
         dangerouslySetInnerHTML={{
           __html: `
@@ -152,20 +152,20 @@ export default async function DevVaultTopicPage({ params }: PageProps) {
 
       <main className="flex-1 mx-auto max-w-[1536px] w-full px-4 sm:px-8 lg:px-12 py-10">
         {/* Breadcrumbs Navigation */}
-        <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-2 text-xs font-mono text-zinc-500">
-          <Link href="/devvault" className="text-zinc-400 hover:text-cyan-400 transition">
+        <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-2 text-xs font-mono text-slate-400 dark:text-zinc-500">
+          <Link href="/devvault" className="text-slate-600 hover:text-cyan-600 dark:text-zinc-400 dark:hover:text-cyan-400 transition">
             DevVault
           </Link>
           <span>/</span>
           <Link
             href={`/devvault/${catSlug}`}
-            className="text-zinc-400 hover:text-cyan-400 transition flex items-center gap-1"
+            className="text-slate-600 hover:text-cyan-600 dark:text-zinc-400 dark:hover:text-cyan-400 transition flex items-center gap-1"
           >
             <span>{catIcon}</span>
             <span>{catName}</span>
           </Link>
           <span>/</span>
-          <span className="text-cyan-400 font-semibold truncate max-w-xs sm:max-w-md">
+          <span className="text-cyan-700 dark:text-cyan-400 font-semibold truncate max-w-xs sm:max-w-md">
             {content.title}
           </span>
         </nav>
@@ -175,11 +175,11 @@ export default async function DevVaultTopicPage({ params }: PageProps) {
           {/* Main Article Content Column */}
           <article className="min-w-0 space-y-8">
             {/* Header Metadata & Title */}
-            <header className="space-y-5 border-b border-zinc-800/80 pb-8">
+            <header className="space-y-5 border-b border-slate-200 dark:border-zinc-800/80 pb-8">
               <div className="flex flex-wrap items-center gap-2.5">
                 <Link
                   href={`/devvault/${catSlug}`}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-xs font-mono text-cyan-400 hover:bg-cyan-500/20 transition"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-cyan-200 bg-cyan-50 text-cyan-700 hover:bg-cyan-100 dark:border-cyan-500/30 dark:bg-cyan-500/10 dark:text-cyan-400 dark:hover:bg-cyan-500/20 px-3 py-1 text-xs font-mono transition"
                 >
                   <span>{catIcon}</span>
                   <span>{catName}</span>
@@ -193,21 +193,21 @@ export default async function DevVaultTopicPage({ params }: PageProps) {
                   </span>
                 )}
 
-                <span className="rounded-full bg-zinc-900 border border-zinc-800 px-2.5 py-0.5 text-xs font-mono text-zinc-400 capitalize">
+                <span className="rounded-full bg-slate-100 border border-slate-200 text-slate-600 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-400 px-2.5 py-0.5 text-xs font-mono capitalize">
                   {content.contentType ? content.contentType.replace("_", " ") : "article"}
                 </span>
 
-                <span className="text-xs font-mono text-zinc-500 ml-auto">
+                <span className="text-xs font-mono text-slate-500 dark:text-zinc-500 ml-auto">
                   {readingTime}
                 </span>
               </div>
 
-              <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
+              <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-zinc-950 dark:text-white leading-tight">
                 {content.title}
               </h1>
 
               {content.shortDescription && (
-                <p className="text-base sm:text-xl text-zinc-300 leading-relaxed font-normal">
+                <p className="text-base sm:text-xl text-slate-600 dark:text-zinc-300 leading-relaxed font-normal">
                   {content.shortDescription}
                 </p>
               )}
@@ -217,7 +217,7 @@ export default async function DevVaultTopicPage({ params }: PageProps) {
 
               {/* Cover Image Banner */}
               {content.coverImage && (
-                <div className="relative mt-4 max-h-96 w-full overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-950 flex items-center justify-center">
+                <div className="relative mt-4 max-h-96 w-full overflow-hidden rounded-3xl border border-slate-200 bg-white dark:border-zinc-800 dark:bg-zinc-950 flex items-center justify-center">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={content.coverImage}
@@ -228,14 +228,14 @@ export default async function DevVaultTopicPage({ params }: PageProps) {
               )}
 
               {/* Tags and Author info */}
-              <div className="flex flex-wrap items-center justify-between gap-4 pt-3 text-xs font-mono text-zinc-500">
+              <div className="flex flex-wrap items-center justify-between gap-4 pt-3 text-xs font-mono text-slate-500 dark:text-zinc-500">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-zinc-600 font-bold">TAGS:</span>
+                  <span className="text-slate-600 dark:text-zinc-600 font-bold">TAGS:</span>
                   {content.tags && content.tags.length > 0 ? (
                     content.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-md bg-zinc-900 border border-zinc-800 px-2 py-0.5 text-zinc-400 text-[11px]"
+                        className="rounded-md bg-slate-100 border border-slate-200 px-2 py-0.5 text-slate-600 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-400 text-[11px]"
                       >
                         #{tag}
                       </span>
@@ -247,7 +247,7 @@ export default async function DevVaultTopicPage({ params }: PageProps) {
 
                 {formattedDate && (
                   <div>
-                    Last updated on <span className="text-zinc-300">{formattedDate}</span>
+                    Last updated on <span className="text-slate-700 dark:text-zinc-300">{formattedDate}</span>
                   </div>
                 )}
               </div>
@@ -265,16 +265,16 @@ export default async function DevVaultTopicPage({ params }: PageProps) {
 
             {/* Prev / Next Navigation Footbar */}
             {(prevTopic || nextTopic) && (
-              <div className="mt-12 pt-8 border-t border-zinc-800/80 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="mt-12 pt-8 border-t border-slate-200 dark:border-zinc-800/80 grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {prevTopic ? (
                   <Link
                     href={`/devvault/${catSlug}/${prevTopic.slug}`}
-                    className="rounded-2xl border border-zinc-800 bg-zinc-950/70 p-4 transition hover:border-cyan-500/50 hover:bg-zinc-900 group"
+                    className="rounded-2xl border border-slate-200 bg-white shadow-sm hover:border-cyan-500/50 hover:bg-slate-50 dark:border-zinc-800 dark:bg-zinc-950/70 dark:shadow-none dark:hover:border-cyan-500/50 dark:hover:bg-zinc-900 p-4 transition group"
                   >
-                    <span className="text-[11px] font-mono text-zinc-500 uppercase block mb-1">
+                    <span className="text-[11px] font-mono text-slate-500 dark:text-zinc-500 uppercase block mb-1">
                       ← Previous Blueprint
                     </span>
-                    <span className="text-sm font-bold text-white group-hover:text-cyan-400 transition block truncate">
+                    <span className="text-sm font-bold text-zinc-950 group-hover:text-cyan-600 dark:text-white dark:group-hover:text-cyan-400 transition block truncate">
                       {prevTopic.title}
                     </span>
                   </Link>
@@ -285,12 +285,12 @@ export default async function DevVaultTopicPage({ params }: PageProps) {
                 {nextTopic && (
                   <Link
                     href={`/devvault/${catSlug}/${nextTopic.slug}`}
-                    className="rounded-2xl border border-zinc-800 bg-zinc-950/70 p-4 text-right transition hover:border-cyan-500/50 hover:bg-zinc-900 group sm:ml-auto w-full"
+                    className="rounded-2xl border border-slate-200 bg-white shadow-sm hover:border-cyan-500/50 hover:bg-slate-50 dark:border-zinc-800 dark:bg-zinc-950/70 dark:shadow-none dark:hover:border-cyan-500/50 dark:hover:bg-zinc-900 p-4 text-right transition group sm:ml-auto w-full"
                   >
-                    <span className="text-[11px] font-mono text-zinc-500 uppercase block mb-1">
+                    <span className="text-[11px] font-mono text-slate-500 dark:text-zinc-500 uppercase block mb-1">
                       Next Blueprint →
                     </span>
-                    <span className="text-sm font-bold text-white group-hover:text-cyan-400 transition block truncate">
+                    <span className="text-sm font-bold text-zinc-950 group-hover:text-cyan-600 dark:text-white dark:group-hover:text-cyan-400 transition block truncate">
                       {nextTopic.title}
                     </span>
                   </Link>
@@ -300,12 +300,12 @@ export default async function DevVaultTopicPage({ params }: PageProps) {
 
             {/* Related Topics Section */}
             {related.length > 0 && (
-              <div className="mt-16 pt-8 border-t border-zinc-800/80 space-y-6">
+              <div className="mt-16 pt-8 border-t border-slate-200 dark:border-zinc-800/80 space-y-6">
                 <div>
-                  <h3 className="text-xl font-extrabold text-white tracking-tight flex items-center gap-2">
+                  <h3 className="text-xl font-extrabold text-zinc-950 dark:text-white tracking-tight flex items-center gap-2">
                     <span>🧭 Continue Learning</span>
                   </h3>
-                  <p className="mt-1 text-xs sm:text-sm text-zinc-400">
+                  <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-zinc-400">
                     Related technical blueprints and practical guides in {catName}.
                   </p>
                 </div>
@@ -324,7 +324,7 @@ export default async function DevVaultTopicPage({ params }: PageProps) {
           </article>
 
           {/* Desktop Sticky Table of Contents Sidebar */}
-          <div className="hidden lg:block pl-6 border-l border-zinc-900/80">
+          <div className="hidden lg:block pl-6 border-l border-slate-200 dark:border-zinc-900/80">
             <DevVaultTOC blocks={content.content} variant="desktop" />
           </div>
         </div>

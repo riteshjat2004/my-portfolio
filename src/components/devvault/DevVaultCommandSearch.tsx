@@ -135,11 +135,11 @@ export default function DevVaultCommandSearch() {
         type="button"
         onClick={() => setIsOpen(true)}
         aria-label="Search DevVault (Ctrl + K)"
-        className="fixed bottom-6 right-6 z-40 hidden sm:flex items-center gap-2.5 rounded-full border border-zinc-800 bg-zinc-950/90 px-4 py-2.5 text-xs font-mono font-medium text-zinc-300 shadow-2xl backdrop-blur-md hover:border-cyan-500/50 hover:text-white transition group"
+        className="fixed bottom-6 right-6 z-40 hidden sm:flex items-center gap-2.5 rounded-full border border-slate-200 bg-white/95 text-slate-700 hover:border-cyan-500/50 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-950/90 dark:text-zinc-300 dark:hover:border-cyan-500/50 dark:hover:text-white px-4 py-2.5 text-xs font-mono font-medium shadow-2xl backdrop-blur-md transition group"
       >
         <span className="text-sm">🔍</span>
         <span>Quick Search</span>
-        <kbd className="rounded bg-zinc-800 border border-zinc-700 px-1.5 py-0.5 text-[10px] text-zinc-400 group-hover:text-cyan-400">
+        <kbd className="rounded bg-slate-100 border border-slate-200 text-slate-500 group-hover:text-cyan-600 dark:bg-zinc-800 dark:border-zinc-700 px-1.5 py-0.5 text-[10px] dark:text-zinc-400 dark:group-hover:text-cyan-400">
           ⌘K
         </kbd>
       </button>
@@ -151,15 +151,15 @@ export default function DevVaultCommandSearch() {
           aria-modal="true"
           aria-label="Search DevVault"
           onClick={handleClose}
-          className="fixed inset-0 z-50 flex items-start justify-center pt-20 sm:pt-28 px-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-150"
+          className="fixed inset-0 z-50 flex items-start justify-center pt-20 sm:pt-28 px-4 bg-slate-900/50 dark:bg-black/80 backdrop-blur-md animate-in fade-in duration-150"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl rounded-3xl border border-zinc-800 bg-zinc-950 p-4 sm:p-6 shadow-2xl space-y-4 animate-in zoom-in-95 duration-150"
+            className="w-full max-w-2xl rounded-3xl border border-slate-200 bg-white dark:border-zinc-800 dark:bg-zinc-950 p-4 sm:p-6 shadow-2xl space-y-4 animate-in zoom-in-95 duration-150"
           >
             {/* Search Input Bar */}
             <div className="relative">
-              <span className="pointer-events-none absolute left-3.5 top-3.5 text-zinc-500 text-sm">
+              <span className="pointer-events-none absolute left-3.5 top-3.5 text-slate-400 dark:text-zinc-500 text-sm">
                 {loading ? "⏳" : "🔍"}
               </span>
               <input
@@ -169,12 +169,12 @@ export default function DevVaultCommandSearch() {
                 onChange={(e) => handleQueryChange(e.target.value)}
                 onKeyDown={handleKeyDownInInput}
                 placeholder="Search concepts, guides, commands, technologies..."
-                className="w-full rounded-2xl border border-zinc-800 bg-zinc-900/90 py-3.5 pl-11 pr-12 text-sm sm:text-base text-white placeholder-zinc-500 focus:border-cyan-500/70 focus:outline-none"
+                className="w-full rounded-2xl border border-slate-200 bg-slate-50 py-3.5 pl-11 pr-12 text-sm sm:text-base text-zinc-950 placeholder-slate-400 dark:border-zinc-800 dark:bg-zinc-900/90 dark:text-white dark:placeholder-zinc-500 focus:border-cyan-500/70 focus:outline-none"
               />
               <button
                 type="button"
                 onClick={handleClose}
-                className="absolute right-3.5 top-3.5 rounded-md border border-zinc-800 bg-zinc-900 px-1.5 py-0.5 text-[10px] font-mono text-zinc-400 hover:text-white"
+                className="absolute right-3.5 top-3.5 rounded-md border border-slate-200 bg-white px-1.5 py-0.5 text-[10px] font-mono text-slate-500 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:text-white"
               >
                 ESC
               </button>
@@ -182,7 +182,7 @@ export default function DevVaultCommandSearch() {
 
             {/* Results or Suggested Topics */}
             <div className="space-y-1 max-h-[60vh] overflow-y-auto">
-              <div className="px-2 py-1 text-[11px] font-mono uppercase text-zinc-500 flex justify-between">
+              <div className="px-2 py-1 text-[11px] font-mono uppercase text-slate-400 dark:text-zinc-500 flex justify-between">
                 <span>
                   {query.trim()
                     ? `Results (${results.length})`
@@ -192,7 +192,7 @@ export default function DevVaultCommandSearch() {
               </div>
 
               {displayList.length === 0 && !loading ? (
-                <div className="py-12 text-center text-xs text-zinc-500">
+                <div className="py-12 text-center text-xs text-slate-500 dark:text-zinc-500">
                   No matching topics found for &quot;{query}&quot;.
                 </div>
               ) : (
@@ -214,24 +214,24 @@ export default function DevVaultCommandSearch() {
                       onMouseEnter={() => setSelectedIndex(idx)}
                       className={`flex items-start justify-between gap-3 p-3 rounded-2xl transition cursor-pointer ${
                         isSelected
-                          ? "bg-cyan-950/40 border border-cyan-500/40"
-                          : "hover:bg-zinc-900/60 border border-transparent"
+                          ? "bg-cyan-50 border border-cyan-200 dark:bg-cyan-950/40 dark:border-cyan-500/40"
+                          : "hover:bg-slate-100 dark:hover:bg-zinc-900/60 border border-transparent"
                       }`}
                     >
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
                           <span className="text-sm">{catIcon}</span>
-                          <span className="text-sm font-bold text-white truncate">
+                          <span className="text-sm font-bold text-zinc-950 dark:text-white truncate">
                             {item.title}
                           </span>
                         </div>
                         {item.shortDescription && (
-                          <p className="mt-1 text-xs text-zinc-400 line-clamp-1">
+                          <p className="mt-1 text-xs text-slate-600 dark:text-zinc-400 line-clamp-1">
                             {item.shortDescription}
                           </p>
                         )}
-                        <div className="mt-1.5 flex items-center gap-2 text-[10px] font-mono text-zinc-500">
-                          <span className="text-cyan-400/80">{catName}</span>
+                        <div className="mt-1.5 flex items-center gap-2 text-[10px] font-mono text-slate-400 dark:text-zinc-500">
+                          <span className="text-cyan-600 dark:text-cyan-400/80">{catName}</span>
                           {item.difficulty && (
                             <>
                               <span>•</span>
@@ -245,7 +245,7 @@ export default function DevVaultCommandSearch() {
 
                       <span
                         className={`text-xs font-mono transition ${
-                          isSelected ? "text-cyan-400 translate-x-1" : "text-zinc-600"
+                          isSelected ? "text-cyan-600 dark:text-cyan-400 translate-x-1" : "text-slate-400 dark:text-zinc-600"
                         }`}
                       >
                         →

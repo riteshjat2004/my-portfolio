@@ -208,13 +208,13 @@ export default function DevVaultBrainTreasureManager({
       {/* Top Action Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h3 className="text-xl font-bold text-white flex items-center gap-2">
+          <h3 className="text-xl font-bold text-zinc-950 dark:text-white flex items-center gap-2">
             <span>🧠 Brain Treasure Questions</span>
-            <span className="rounded-full bg-cyan-500/10 border border-cyan-500/30 px-2.5 py-0.5 text-xs font-mono text-cyan-400">
+            <span className="rounded-full bg-cyan-50 border border-cyan-200 text-cyan-700 dark:bg-cyan-500/10 dark:border-cyan-500/30 px-2.5 py-0.5 text-xs font-mono dark:text-cyan-400">
               {items.length} Total
             </span>
           </h3>
-          <p className="mt-1 text-xs text-zinc-400">
+          <p className="mt-1 text-xs text-slate-600 dark:text-zinc-400">
             Curate technical questions and challenges with interactive revealable answers.
           </p>
         </div>
@@ -222,7 +222,7 @@ export default function DevVaultBrainTreasureManager({
         <button
           type="button"
           onClick={handleStartCreate}
-          className="inline-flex items-center gap-2 rounded-xl bg-cyan-400 px-4 py-2 text-xs font-bold text-black shadow-lg shadow-cyan-400/20 transition hover:bg-cyan-300"
+          className="inline-flex items-center gap-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white dark:bg-cyan-400 px-4 py-2 text-xs font-bold dark:text-black shadow-lg shadow-cyan-600/20 dark:shadow-cyan-400/20 transition dark:hover:bg-cyan-300"
         >
           <span>+</span>
           <span>New Question</span>
@@ -233,8 +233,8 @@ export default function DevVaultBrainTreasureManager({
         <div
           className={`rounded-2xl p-4 text-xs font-semibold flex items-center justify-between ${
             feedback.type === "success"
-              ? "border border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
-              : "border border-red-500/30 bg-red-500/10 text-red-300"
+              ? "border border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300"
+              : "border border-red-200 bg-red-50 text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300"
           }`}
         >
           <span>{feedback.message}</span>
@@ -248,10 +248,10 @@ export default function DevVaultBrainTreasureManager({
       {isFormOpen && (
         <form
           onSubmit={handleSave}
-          className="rounded-3xl border border-cyan-500/40 bg-zinc-950 p-6 shadow-2xl space-y-4"
+          className="rounded-3xl border border-cyan-300 bg-white dark:border-cyan-500/40 dark:bg-zinc-950 p-6 shadow-2xl space-y-4"
         >
-          <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
-            <h4 className="text-base font-bold text-white">
+          <div className="flex items-center justify-between border-b border-slate-200 dark:border-zinc-800 pb-3">
+            <h4 className="text-base font-bold text-zinc-950 dark:text-white">
               {editingItem
                 ? `Edit Question #${String(editingItem.questionNumber).padStart(2, "0")}`
                 : "Create New Brain Treasure Question"}
@@ -259,7 +259,7 @@ export default function DevVaultBrainTreasureManager({
             <button
               type="button"
               onClick={() => setIsFormOpen(false)}
-              className="text-xs text-zinc-500 hover:text-white"
+              className="text-xs text-slate-500 hover:text-zinc-950 dark:text-zinc-500 dark:hover:text-white"
             >
               ✕ Cancel
             </button>
@@ -268,7 +268,7 @@ export default function DevVaultBrainTreasureManager({
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
             {/* Question Number */}
             <div>
-              <label className="block text-xs font-mono text-zinc-400 mb-1">
+              <label className="block text-xs font-mono text-slate-600 dark:text-zinc-400 mb-1">
                 QUESTION NUMBER *
               </label>
               <input
@@ -276,17 +276,17 @@ export default function DevVaultBrainTreasureManager({
                 min={1}
                 value={questionNumber}
                 onChange={(e) => setQuestionNumber(Math.max(1, Number(e.target.value) || 1))}
-                className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-3.5 py-2 text-sm text-white focus:border-cyan-400 focus:outline-none"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm text-zinc-950 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:focus:border-cyan-400 focus:outline-none"
                 required
               />
-              <span className="text-[10px] text-zinc-500 mt-1 block">
+              <span className="text-[10px] text-slate-500 dark:text-zinc-500 mt-1 block">
                 Shown as #{String(questionNumber).padStart(2, "0")}
               </span>
             </div>
 
             {/* Technical Background */}
             <div>
-              <label className="block text-xs font-mono text-zinc-400 mb-1">
+              <label className="block text-xs font-mono text-slate-600 dark:text-zinc-400 mb-1">
                 TECHNICAL BACKGROUND *
               </label>
               <input
@@ -294,20 +294,20 @@ export default function DevVaultBrainTreasureManager({
                 value={technicalBackground}
                 onChange={(e) => setTechnicalBackground(e.target.value)}
                 placeholder="e.g. React, Git, DSA, Docker"
-                className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-3.5 py-2 text-sm text-white placeholder-zinc-600 focus:border-cyan-400 focus:outline-none"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm text-zinc-950 placeholder-slate-400 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:placeholder-zinc-600 dark:focus:border-cyan-400 focus:outline-none"
                 required
               />
             </div>
 
             {/* Difficulty */}
             <div>
-              <label className="block text-xs font-mono text-zinc-400 mb-1">
+              <label className="block text-xs font-mono text-slate-600 dark:text-zinc-400 mb-1">
                 DIFFICULTY
               </label>
               <select
                 value={difficulty}
                 onChange={(e) => setDifficulty(e.target.value as DevVaultDifficulty)}
-                className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-3.5 py-2 text-sm text-white focus:border-cyan-400 focus:outline-none"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm text-zinc-950 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:focus:border-cyan-400 focus:outline-none"
               >
                 <option value="beginner">Beginner</option>
                 <option value="intermediate">Intermediate</option>
@@ -317,16 +317,16 @@ export default function DevVaultBrainTreasureManager({
 
             {/* Display Order */}
             <div>
-              <label className="block text-xs font-mono text-zinc-400 mb-1">
+              <label className="block text-xs font-mono text-slate-600 dark:text-zinc-400 mb-1">
                 DISPLAY ORDER
               </label>
               <input
                 type="number"
                 value={displayOrder}
                 onChange={(e) => setDisplayOrder(Number(e.target.value) || 0)}
-                className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-3.5 py-2 text-sm text-white focus:border-cyan-400 focus:outline-none"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm text-zinc-950 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:focus:border-cyan-400 focus:outline-none"
               />
-              <span className="text-[10px] text-zinc-500 mt-1 block">
+              <span className="text-[10px] text-slate-500 dark:text-zinc-500 mt-1 block">
                 Controls sorting on homepage & lists
               </span>
             </div>
@@ -334,7 +334,7 @@ export default function DevVaultBrainTreasureManager({
 
           {/* Question Text */}
           <div>
-            <label className="block text-xs font-mono text-zinc-400 mb-1">
+            <label className="block text-xs font-mono text-slate-600 dark:text-zinc-400 mb-1">
               QUESTION *
             </label>
             <textarea
@@ -342,14 +342,14 @@ export default function DevVaultBrainTreasureManager({
               value={question}
               onChange={(e) => setQuestion(e.target.value)}
               placeholder="What happens when a component re-renders in React?"
-              className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-3.5 py-2 text-sm text-white placeholder-zinc-600 focus:border-cyan-400 focus:outline-none"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm text-zinc-950 placeholder-slate-400 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:placeholder-zinc-600 dark:focus:border-cyan-400 focus:outline-none"
               required
             />
           </div>
 
           {/* Answer Text */}
           <div>
-            <label className="block text-xs font-mono text-zinc-400 mb-1">
+            <label className="block text-xs font-mono text-slate-600 dark:text-zinc-400 mb-1">
               ANSWER / EXPLANATION *
             </label>
             <textarea
@@ -357,7 +357,7 @@ export default function DevVaultBrainTreasureManager({
               value={answer}
               onChange={(e) => setAnswer(e.target.value)}
               placeholder="Provide a clear, in-depth explanation and mental model..."
-              className="w-full rounded-xl border border-zinc-800 bg-zinc-900 p-3.5 text-sm text-white placeholder-zinc-600 focus:border-cyan-400 focus:outline-none font-mono"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm text-zinc-950 placeholder-slate-400 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:placeholder-zinc-600 dark:focus:border-cyan-400 focus:outline-none font-mono"
               required
             />
           </div>
@@ -365,13 +365,13 @@ export default function DevVaultBrainTreasureManager({
           {/* Publishing & Visibility Controls */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
             <div>
-              <label className="block text-xs font-mono text-zinc-400 mb-1">
+              <label className="block text-xs font-mono text-slate-600 dark:text-zinc-400 mb-1">
                 STATUS
               </label>
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value as DevVaultStatus)}
-                className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-3.5 py-2 text-sm text-white focus:border-cyan-400 focus:outline-none"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm text-zinc-950 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:focus:border-cyan-400 focus:outline-none"
               >
                 <option value="published">Published (Live if visible)</option>
                 <option value="draft">Draft (Private)</option>
@@ -379,13 +379,13 @@ export default function DevVaultBrainTreasureManager({
             </div>
 
             <div>
-              <label className="block text-xs font-mono text-zinc-400 mb-1">
+              <label className="block text-xs font-mono text-slate-600 dark:text-zinc-400 mb-1">
                 VISIBILITY
               </label>
               <select
                 value={visibility}
                 onChange={(e) => setVisibility(e.target.value as DevVaultVisibility)}
-                className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-3.5 py-2 text-sm text-white focus:border-cyan-400 focus:outline-none"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm text-zinc-950 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:focus:border-cyan-400 focus:outline-none"
               >
                 <option value="visible">Visible (Accessible publicly)</option>
                 <option value="hidden">Hidden (Masked from public queries)</option>
@@ -394,18 +394,18 @@ export default function DevVaultBrainTreasureManager({
           </div>
 
           {/* Form Actions */}
-          <div className="flex items-center justify-end gap-3 pt-3 border-t border-zinc-800">
+          <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-200 dark:border-zinc-800">
             <button
               type="button"
               onClick={() => setIsFormOpen(false)}
-              className="rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-2 text-xs font-semibold text-zinc-300 hover:text-white"
+              className="rounded-xl border border-slate-200 bg-slate-100 px-4 py-2 text-xs font-semibold text-slate-700 hover:text-zinc-950 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:text-white"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="rounded-xl bg-cyan-400 px-5 py-2 text-xs font-bold text-black shadow-lg shadow-cyan-400/20 hover:bg-cyan-300 disabled:opacity-50"
+              className="rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white dark:bg-cyan-400 px-5 py-2 text-xs font-bold dark:text-black shadow-lg shadow-cyan-600/20 dark:shadow-cyan-400/20 dark:hover:bg-cyan-300 disabled:opacity-50"
             >
               {saving ? "Saving..." : editingItem ? "Update Question" : "Create Question"}
             </button>
@@ -421,13 +421,13 @@ export default function DevVaultBrainTreasureManager({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search questions, answers, or technical domains..."
-            className="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3.5 py-2 text-xs text-white placeholder-zinc-500 focus:border-cyan-400 focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs text-zinc-950 placeholder-slate-400 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-950 dark:text-white dark:placeholder-zinc-500 dark:focus:border-cyan-400 focus:outline-none"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery("")}
-              className="absolute right-3 top-2 text-xs text-zinc-500 hover:text-white"
+              className="absolute right-3 top-2 text-xs text-slate-400 hover:text-zinc-950 dark:text-zinc-500 dark:hover:text-white"
             >
               ✕
             </button>
@@ -438,7 +438,7 @@ export default function DevVaultBrainTreasureManager({
         <select
           value={selectedBackground}
           onChange={(e) => setSelectedBackground(e.target.value)}
-          className="rounded-xl border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs text-zinc-300 focus:border-cyan-400 focus:outline-none"
+          className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-700 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:focus:border-cyan-400 focus:outline-none"
         >
           <option value="all">All Domains</option>
           {availableBackgrounds.map((bg) => (
@@ -452,7 +452,7 @@ export default function DevVaultBrainTreasureManager({
         <select
           value={selectedStatus}
           onChange={(e) => setSelectedStatus(e.target.value)}
-          className="rounded-xl border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs text-zinc-300 focus:border-cyan-400 focus:outline-none"
+          className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-700 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:focus:border-cyan-400 focus:outline-none"
         >
           <option value="all">All Statuses</option>
           <option value="published">Published</option>
@@ -462,21 +462,21 @@ export default function DevVaultBrainTreasureManager({
 
       {/* Questions Table */}
       {loading ? (
-        <div className="rounded-2xl border border-zinc-800 bg-zinc-950/60 p-12 text-center text-zinc-500">
+        <div className="rounded-2xl border border-slate-200 bg-white dark:border-zinc-800 dark:bg-zinc-950/60 p-12 text-center text-slate-500 dark:text-zinc-500">
           <span className="inline-block animate-spin mr-2">⏳</span>
           Loading Brain Treasure questions...
         </div>
       ) : filtered.length === 0 ? (
-        <div className="rounded-2xl border border-zinc-800 bg-zinc-950/60 p-12 text-center text-zinc-500">
+        <div className="rounded-2xl border border-slate-200 bg-white dark:border-zinc-800 dark:bg-zinc-950/60 p-12 text-center text-slate-500 dark:text-zinc-500">
           <span className="text-2xl block mb-2">🧠</span>
           {items.length === 0
             ? "No Brain Treasure questions created yet. Click '+ New Question' to add your first challenge."
             : "No questions match your current search and filter criteria."}
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-zinc-800 bg-zinc-950/70">
+        <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-950/70 dark:shadow-none">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-zinc-800 bg-zinc-900/60 font-mono uppercase text-zinc-400">
+            <thead className="border-b border-slate-200 bg-slate-100 font-mono uppercase text-slate-600 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-400">
               <tr>
                 <th className="px-4 py-3">Number</th>
                 <th className="px-4 py-3">Topic / Domain</th>
@@ -487,24 +487,24 @@ export default function DevVaultBrainTreasureManager({
                 <th className="px-4 py-3 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-zinc-800/60">
+            <tbody className="divide-y divide-slate-200 dark:divide-zinc-800/60">
               {filtered.map((item) => (
-                <tr key={item._id} className="hover:bg-zinc-900/40 transition">
-                  <td className="px-4 py-3 font-mono font-bold text-cyan-400">
+                <tr key={item._id} className="hover:bg-slate-50 dark:hover:bg-zinc-900/40 transition">
+                  <td className="px-4 py-3 font-mono font-bold text-cyan-700 dark:text-cyan-400">
                     #{String(item.questionNumber).padStart(2, "0")}
                   </td>
 
                   <td className="px-4 py-3">
-                    <span className="rounded-full bg-zinc-900 border border-zinc-800 px-2.5 py-0.5 font-mono text-[11px] text-zinc-300">
+                    <span className="rounded-full bg-slate-100 border border-slate-200 text-slate-700 dark:bg-zinc-900 dark:border-zinc-800 px-2.5 py-0.5 font-mono text-[11px] dark:text-zinc-300">
                       {item.technicalBackground}
                     </span>
                   </td>
 
                   <td className="px-4 py-3 max-w-md">
-                    <div className="font-semibold text-white truncate">
+                    <div className="font-semibold text-zinc-950 dark:text-white truncate">
                       {item.question}
                     </div>
-                    <div className="text-[11px] text-zinc-500 truncate mt-0.5">
+                    <div className="text-[11px] text-slate-500 dark:text-zinc-500 truncate mt-0.5">
                       {item.answer}
                     </div>
                   </td>
@@ -513,17 +513,17 @@ export default function DevVaultBrainTreasureManager({
                     <span
                       className={`rounded-full border px-2 py-0.5 text-[10px] font-mono uppercase ${
                         item.difficulty === "beginner"
-                          ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
+                          ? "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-400"
                           : item.difficulty === "advanced"
-                          ? "border-purple-500/30 bg-purple-500/10 text-purple-400"
-                          : "border-amber-500/30 bg-amber-500/10 text-amber-400"
+                          ? "border-purple-200 bg-purple-50 text-purple-700 dark:border-purple-500/30 dark:bg-purple-500/10 dark:text-purple-400"
+                          : "border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-400"
                       }`}
                     >
                       {item.difficulty}
                     </span>
                   </td>
 
-                  <td className="px-4 py-3 font-mono text-zinc-400">
+                  <td className="px-4 py-3 font-mono text-slate-500 dark:text-zinc-400">
                     {item.displayOrder}
                   </td>
 
@@ -533,8 +533,8 @@ export default function DevVaultBrainTreasureManager({
                       onClick={() => handleToggleStatus(item)}
                       className={`rounded-md px-2 py-0.5 text-[10px] font-mono uppercase font-semibold transition ${
                         item.status === "published"
-                          ? "bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30"
-                          : "bg-amber-500/20 text-amber-400 hover:bg-amber-500/30"
+                          ? "bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-500/20 dark:text-emerald-400 dark:hover:bg-emerald-500/30"
+                          : "bg-amber-50 text-amber-700 hover:bg-amber-100 dark:bg-amber-500/20 dark:text-amber-400 dark:hover:bg-amber-500/30"
                       }`}
                     >
                       {item.status}
@@ -544,8 +544,8 @@ export default function DevVaultBrainTreasureManager({
                       onClick={() => handleToggleVisibility(item)}
                       className={`rounded-md px-2 py-0.5 text-[10px] font-mono uppercase font-semibold transition ${
                         item.visibility === "visible"
-                          ? "bg-cyan-500/10 text-cyan-400 hover:bg-cyan-500/20"
-                          : "bg-zinc-800 text-zinc-400 hover:bg-zinc-700"
+                          ? "bg-cyan-50 text-cyan-700 hover:bg-cyan-100 dark:bg-cyan-500/10 dark:text-cyan-400 dark:hover:bg-cyan-500/20"
+                          : "bg-slate-100 text-slate-500 hover:bg-slate-200 dark:bg-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-700"
                       }`}
                     >
                       {item.visibility}
@@ -557,7 +557,7 @@ export default function DevVaultBrainTreasureManager({
                       <button
                         type="button"
                         onClick={() => handleStartEdit(item)}
-                        className="rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-1 text-xs text-zinc-300 hover:border-cyan-400 hover:text-white"
+                        className="rounded-lg border border-slate-200 bg-slate-50 text-slate-700 hover:border-cyan-500 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 px-2.5 py-1 text-xs dark:text-zinc-300 dark:hover:border-cyan-400 dark:hover:text-white"
                       >
                         Edit
                       </button>
@@ -581,7 +581,7 @@ export default function DevVaultBrainTreasureManager({
                           <button
                             type="button"
                             onClick={openConfirm}
-                            className="rounded-lg border border-red-500/30 bg-red-500/10 px-2.5 py-1 text-xs text-red-400 hover:bg-red-500/20 transition cursor-pointer"
+                            className="rounded-lg border border-red-200 bg-red-50 text-red-600 hover:bg-red-100 dark:border-red-500/30 dark:bg-red-500/10 px-2.5 py-1 text-xs dark:text-red-400 dark:hover:bg-red-500/20 transition cursor-pointer"
                           >
                             Delete
                           </button>

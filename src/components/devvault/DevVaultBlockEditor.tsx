@@ -52,27 +52,27 @@ const PROGRAMMING_LANGUAGES = [
 ];
 
 const BLOCK_LABELS: Record<string, { label: string; icon: string; badgeColor: string }> = {
-  heading: { label: "Heading", icon: "#", badgeColor: "bg-cyan-500/10 text-cyan-400 border-cyan-500/20" },
-  paragraph: { label: "Paragraph", icon: "¶", badgeColor: "bg-zinc-500/10 text-zinc-300 border-zinc-500/20" },
-  quote: { label: "Quote", icon: "“", badgeColor: "bg-indigo-500/10 text-indigo-400 border-indigo-500/20" },
-  code: { label: "Code Block", icon: "💻", badgeColor: "bg-amber-500/10 text-amber-400 border-amber-500/20" },
-  command: { label: "CLI Command", icon: "$", badgeColor: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20" },
-  terminal: { label: "Terminal Output", icon: "⌨️", badgeColor: "bg-zinc-500/10 text-zinc-300 border-zinc-500/20" },
-  table: { label: "Data Table", icon: "▦", badgeColor: "bg-blue-500/10 text-blue-400 border-blue-500/20" },
-  note: { label: "Note Callout", icon: "ℹ️", badgeColor: "bg-cyan-500/10 text-cyan-400 border-cyan-500/20" },
-  tip: { label: "Pro Tip", icon: "💡", badgeColor: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20" },
-  warning: { label: "Warning", icon: "⚠️", badgeColor: "bg-amber-500/10 text-amber-400 border-amber-500/20" },
-  important: { label: "Important Alert", icon: "🚨", badgeColor: "bg-rose-500/10 text-rose-400 border-rose-500/20" },
-  definition: { label: "Term Definition", icon: "📖", badgeColor: "bg-indigo-500/10 text-indigo-400 border-indigo-500/20" },
-  concept: { label: "Core Concept", icon: "🧠", badgeColor: "bg-cyan-500/10 text-cyan-400 border-cyan-500/20" },
-  step: { label: "Numbered Step", icon: "🔢", badgeColor: "bg-cyan-500/10 text-cyan-400 border-cyan-500/20" },
-  checklist: { label: "Action Checklist", icon: "☑️", badgeColor: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20" },
-  image: { label: "Image / Diagram", icon: "🖼️", badgeColor: "bg-purple-500/10 text-purple-400 border-purple-500/20" },
-  gallery: { label: "Image Gallery", icon: "🗂️", badgeColor: "bg-purple-500/10 text-purple-400 border-purple-500/20" },
-  link: { label: "External Link", icon: "🔗", badgeColor: "bg-blue-500/10 text-blue-400 border-blue-500/20" },
-  reference: { label: "Citation / Ref", icon: "📚", badgeColor: "bg-zinc-500/10 text-zinc-300 border-zinc-500/20" },
-  related: { label: "Related Topic", icon: "🧭", badgeColor: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20" },
-  markdown: { label: "Raw Markdown", icon: "M↓", badgeColor: "bg-zinc-500/10 text-zinc-300 border-zinc-500/20" },
+  heading: { label: "Heading", icon: "#", badgeColor: "bg-cyan-50 text-cyan-700 border-cyan-200 dark:bg-cyan-500/10 dark:text-cyan-400 dark:border-cyan-500/20" },
+  paragraph: { label: "Paragraph", icon: "¶", badgeColor: "bg-slate-100 text-slate-700 border-slate-200 dark:bg-zinc-500/10 dark:text-zinc-300 dark:border-zinc-500/20" },
+  quote: { label: "Quote", icon: "“", badgeColor: "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-500/10 dark:text-indigo-400 dark:border-indigo-500/20" },
+  code: { label: "Code Block", icon: "💻", badgeColor: "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/10 dark:text-amber-400 dark:border-amber-500/20" },
+  command: { label: "CLI Command", icon: "$", badgeColor: "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-500/20" },
+  terminal: { label: "Terminal Output", icon: "⌨️", badgeColor: "bg-slate-100 text-slate-700 border-slate-200 dark:bg-zinc-500/10 dark:text-zinc-300 dark:border-zinc-500/20" },
+  table: { label: "Data Table", icon: "▦", badgeColor: "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-500/10 dark:text-blue-400 dark:border-blue-500/20" },
+  note: { label: "Note Callout", icon: "ℹ️", badgeColor: "bg-cyan-50 text-cyan-700 border-cyan-200 dark:bg-cyan-500/10 dark:text-cyan-400 dark:border-cyan-500/20" },
+  tip: { label: "Pro Tip", icon: "💡", badgeColor: "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-500/20" },
+  warning: { label: "Warning", icon: "⚠️", badgeColor: "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/10 dark:text-amber-400 dark:border-amber-500/20" },
+  important: { label: "Important Alert", icon: "🚨", badgeColor: "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-500/10 dark:text-rose-400 dark:border-rose-500/20" },
+  definition: { label: "Term Definition", icon: "📖", badgeColor: "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-500/10 dark:text-indigo-400 dark:border-indigo-500/20" },
+  concept: { label: "Core Concept", icon: "🧠", badgeColor: "bg-cyan-50 text-cyan-700 border-cyan-200 dark:bg-cyan-500/10 dark:text-cyan-400 dark:border-cyan-500/20" },
+  step: { label: "Numbered Step", icon: "🔢", badgeColor: "bg-cyan-50 text-cyan-700 border-cyan-200 dark:bg-cyan-500/10 dark:text-cyan-400 dark:border-cyan-500/20" },
+  checklist: { label: "Action Checklist", icon: "☑️", badgeColor: "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-500/20" },
+  image: { label: "Image / Diagram", icon: "🖼️", badgeColor: "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-500/10 dark:text-purple-400 dark:border-purple-500/20" },
+  gallery: { label: "Image Gallery", icon: "🗂️", badgeColor: "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-500/10 dark:text-purple-400 dark:border-purple-500/20" },
+  link: { label: "External Link", icon: "🔗", badgeColor: "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-500/10 dark:text-blue-400 dark:border-blue-500/20" },
+  reference: { label: "Citation / Ref", icon: "📚", badgeColor: "bg-slate-100 text-slate-700 border-slate-200 dark:bg-zinc-500/10 dark:text-zinc-300 dark:border-zinc-500/20" },
+  related: { label: "Related Topic", icon: "🧭", badgeColor: "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-500/20" },
+  markdown: { label: "Raw Markdown", icon: "M↓", badgeColor: "bg-slate-100 text-slate-700 border-slate-200 dark:bg-zinc-500/10 dark:text-zinc-300 dark:border-zinc-500/20" },
 };
 
 interface DevVaultBlockEditorProps {
@@ -117,20 +117,20 @@ export default function DevVaultBlockEditor({
   };
 
   return (
-    <div className="rounded-2xl border border-zinc-800 bg-zinc-950 shadow-md transition hover:border-zinc-700">
+    <div className="rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:shadow-md transition hover:border-slate-300 dark:hover:border-zinc-700">
       {/* Block Header Toolbar */}
-      <div className="flex items-center justify-between px-4 py-3 bg-zinc-900/60 rounded-t-2xl border-b border-zinc-800/80">
+      <div className="flex items-center justify-between px-4 py-3 bg-slate-50 dark:bg-zinc-900/60 rounded-t-2xl border-b border-slate-200 dark:border-zinc-800/80">
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={() => setCollapsed(!collapsed)}
-            className="text-zinc-400 hover:text-white transition text-xs font-mono select-none"
+            className="text-slate-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white transition text-xs font-mono select-none"
             title={collapsed ? "Expand block" : "Collapse block"}
           >
             {collapsed ? "▶" : "▼"}
           </button>
 
-          <span className="text-zinc-500 font-mono text-xs select-none">
+          <span className="text-slate-400 dark:text-zinc-500 font-mono text-xs select-none">
             #{index + 1}
           </span>
 
@@ -142,7 +142,7 @@ export default function DevVaultBlockEditor({
           </span>
 
           {collapsed && (
-            <span className="text-xs text-zinc-500 truncate max-w-[200px] sm:max-w-md">
+            <span className="text-xs text-slate-500 dark:text-zinc-500 truncate max-w-[200px] sm:max-w-md">
               {getBlockPreviewSummary(block)}
             </span>
           )}
@@ -154,7 +154,7 @@ export default function DevVaultBlockEditor({
             type="button"
             onClick={onMoveUp}
             disabled={index === 0}
-            className="h-7 w-7 rounded-lg border border-zinc-800 bg-zinc-900 text-xs text-zinc-400 hover:border-zinc-700 hover:text-white transition disabled:opacity-30 disabled:cursor-not-allowed"
+            className="h-7 w-7 rounded-lg border border-slate-200 bg-white text-xs text-slate-600 hover:border-slate-300 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-white transition disabled:opacity-30 disabled:cursor-not-allowed"
             title="Move Up"
           >
             ↑
@@ -163,7 +163,7 @@ export default function DevVaultBlockEditor({
             type="button"
             onClick={onMoveDown}
             disabled={index === totalBlocks - 1}
-            className="h-7 w-7 rounded-lg border border-zinc-800 bg-zinc-900 text-xs text-zinc-400 hover:border-zinc-700 hover:text-white transition disabled:opacity-30 disabled:cursor-not-allowed"
+            className="h-7 w-7 rounded-lg border border-slate-200 bg-white text-xs text-slate-600 hover:border-slate-300 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-white transition disabled:opacity-30 disabled:cursor-not-allowed"
             title="Move Down"
           >
             ↓
@@ -171,7 +171,7 @@ export default function DevVaultBlockEditor({
           <button
             type="button"
             onClick={onDuplicate}
-            className="h-7 w-7 rounded-lg border border-zinc-800 bg-zinc-900 text-xs text-zinc-400 hover:border-zinc-700 hover:text-cyan-400 transition"
+            className="h-7 w-7 rounded-lg border border-slate-200 bg-white text-xs text-slate-600 hover:border-slate-300 hover:text-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-cyan-400 transition"
             title="Duplicate Block"
           >
             ⎘
@@ -180,7 +180,7 @@ export default function DevVaultBlockEditor({
             <button
               type="button"
               onClick={onInsertBelow}
-              className="h-7 px-2 rounded-lg border border-cyan-500/30 bg-cyan-500/10 text-xs font-mono font-bold text-cyan-400 hover:bg-cyan-500/20 hover:border-cyan-500/50 transition flex items-center gap-1"
+              className="h-7 px-2 rounded-lg border border-cyan-200 bg-cyan-50 text-xs font-mono font-bold text-cyan-700 hover:bg-cyan-100 dark:border-cyan-500/30 dark:bg-cyan-500/10 dark:text-cyan-400 dark:hover:bg-cyan-500/20 dark:hover:border-cyan-500/50 transition flex items-center gap-1"
               title="Insert block directly below"
             >
               <span>+</span>
@@ -196,7 +196,7 @@ export default function DevVaultBlockEditor({
               <button
                 type="button"
                 onClick={openConfirm}
-                className="h-7 w-7 rounded-lg border border-red-500/20 bg-red-500/10 text-xs text-red-400 hover:bg-red-500/20 transition cursor-pointer"
+                className="h-7 w-7 rounded-lg border border-red-200 bg-red-50 text-xs text-red-600 hover:bg-red-100 dark:border-red-500/20 dark:bg-red-500/10 dark:text-red-400 dark:hover:bg-red-500/20 transition cursor-pointer"
                 title="Delete Block"
               >
                 ✕
@@ -234,7 +234,7 @@ function RenderBlockSpecificInputs({
       return (
         <div className="space-y-3">
           <div className="flex items-center gap-3">
-            <span className="text-xs font-mono text-zinc-500 font-medium">Heading Size:</span>
+            <span className="text-xs font-mono text-slate-500 dark:text-zinc-500 font-medium">Heading Size:</span>
             <div className="flex gap-2">
               {([2, 3, 4] as const).map((lvl) => {
                 const isActive = currentLevel === lvl;
@@ -245,8 +245,8 @@ function RenderBlockSpecificInputs({
                     onClick={() => updateData({ level: lvl })}
                     className={`rounded-xl px-3 py-1.5 text-xs font-mono font-bold transition cursor-pointer ${
                       isActive
-                        ? "bg-cyan-400 text-black shadow-md shadow-cyan-400/20"
-                        : "border border-zinc-800 bg-zinc-900 text-zinc-400 hover:text-white hover:border-zinc-700"
+                        ? "bg-cyan-600 text-white dark:bg-cyan-400 dark:text-black shadow-md shadow-cyan-600/20 dark:shadow-cyan-400/20"
+                        : "border border-slate-200 bg-slate-100 text-slate-600 hover:text-zinc-950 hover:border-slate-300 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:text-white dark:hover:border-zinc-700"
                     }`}
                   >
                     H{lvl} {lvl === 2 ? "(Main Section)" : lvl === 3 ? "(Subsection)" : "(Sub-topic)"}
@@ -260,7 +260,7 @@ function RenderBlockSpecificInputs({
             value={data.text || ""}
             onChange={(e) => updateData({ text: e.target.value })}
             placeholder="Heading text (e.g. Why Docker? or Pinout Diagram)"
-            className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-3.5 py-2 text-sm text-white placeholder-zinc-600 focus:border-cyan-400 focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm text-zinc-950 placeholder-slate-400 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:placeholder-zinc-600 dark:focus:border-cyan-400 focus:outline-none"
           />
         </div>
       );
@@ -274,7 +274,7 @@ function RenderBlockSpecificInputs({
           value={data.text || ""}
           onChange={(e) => updateData({ text: e.target.value })}
           placeholder="Write technical explanation, context, or detailed insights..."
-          className="w-full rounded-xl border border-zinc-800 bg-zinc-900 p-3 text-sm text-white placeholder-zinc-600 focus:border-cyan-400 focus:outline-none leading-relaxed"
+          className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-zinc-950 placeholder-slate-400 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:placeholder-zinc-600 dark:focus:border-cyan-400 focus:outline-none leading-relaxed"
         />
       );
     }
@@ -288,7 +288,7 @@ function RenderBlockSpecificInputs({
             value={data.text || ""}
             onChange={(e) => updateData({ text: e.target.value })}
             placeholder="Quote text..."
-            className="w-full rounded-xl border border-zinc-800 bg-zinc-900 p-3 text-sm text-white placeholder-zinc-600 focus:border-cyan-400 focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-zinc-950 placeholder-slate-400 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:placeholder-zinc-600 dark:focus:border-cyan-400 focus:outline-none"
           />
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <input
@@ -296,14 +296,14 @@ function RenderBlockSpecificInputs({
               value={data.author || ""}
               onChange={(e) => updateData({ author: e.target.value })}
               placeholder="Author (e.g. Linus Torvalds)"
-              className="rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-white placeholder-zinc-600 focus:border-cyan-400 focus:outline-none"
+              className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-zinc-950 placeholder-slate-400 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:placeholder-zinc-600 dark:focus:border-cyan-400 focus:outline-none"
             />
             <input
               type="text"
               value={data.source || ""}
               onChange={(e) => updateData({ source: e.target.value })}
               placeholder="Source / Context (e.g. Linux Kernel Mailing List)"
-              className="rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-white placeholder-zinc-600 focus:border-cyan-400 focus:outline-none"
+              className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-zinc-950 placeholder-slate-400 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:placeholder-zinc-600 dark:focus:border-cyan-400 focus:outline-none"
             />
           </div>
         </div>
@@ -316,13 +316,13 @@ function RenderBlockSpecificInputs({
         <div className="space-y-3">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label className="block text-[11px] font-mono text-zinc-500 mb-1">
+              <label className="block text-[11px] font-mono text-slate-500 dark:text-zinc-500 mb-1">
                 LANGUAGE
               </label>
               <select
                 value={data.language || "typescript"}
                 onChange={(e) => updateData({ language: e.target.value })}
-                className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-white focus:border-cyan-400 focus:outline-none capitalize"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-zinc-950 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:focus:border-cyan-400 focus:outline-none capitalize"
               >
                 {PROGRAMMING_LANGUAGES.map((lang) => (
                   <option key={lang} value={lang}>
@@ -333,7 +333,7 @@ function RenderBlockSpecificInputs({
             </div>
 
             <div>
-              <label className="block text-[11px] font-mono text-zinc-500 mb-1">
+              <label className="block text-[11px] font-mono text-slate-500 dark:text-zinc-500 mb-1">
                 FILE TITLE / DESCRIPTION
               </label>
               <input
@@ -341,17 +341,17 @@ function RenderBlockSpecificInputs({
                 value={data.title || ""}
                 onChange={(e) => updateData({ title: e.target.value })}
                 placeholder="e.g. server.ts or ESP32_GPIO.ino"
-                className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-white placeholder-zinc-600 focus:border-cyan-400 focus:outline-none font-mono"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-zinc-950 placeholder-slate-400 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:placeholder-zinc-600 dark:focus:border-cyan-400 focus:outline-none font-mono"
               />
             </div>
 
             <div className="flex items-end pb-1.5">
-              <label className="flex items-center gap-2 cursor-pointer select-none text-xs text-zinc-300">
+              <label className="flex items-center gap-2 cursor-pointer select-none text-xs text-slate-700 dark:text-zinc-300">
                 <input
                   type="checkbox"
                   checked={Boolean(data.showLineNumbers)}
                   onChange={(e) => updateData({ showLineNumbers: e.target.checked })}
-                  className="rounded border-zinc-700 bg-zinc-800 text-cyan-400 focus:ring-0"
+                  className="rounded border-slate-300 bg-white text-cyan-600 dark:border-zinc-700 dark:bg-zinc-800 dark:text-cyan-400 focus:ring-0"
                 />
                 <span>Show Line Numbers</span>
               </label>
@@ -359,7 +359,7 @@ function RenderBlockSpecificInputs({
           </div>
 
           <div>
-            <label className="block text-[11px] font-mono text-zinc-500 mb-1">
+            <label className="block text-[11px] font-mono text-slate-500 dark:text-zinc-500 mb-1">
               CODE CONTENT
             </label>
             <textarea
@@ -367,7 +367,7 @@ function RenderBlockSpecificInputs({
               value={data.code || ""}
               onChange={(e) => updateData({ code: e.target.value })}
               placeholder="// Write or paste code snippet here..."
-              className="w-full font-mono rounded-xl border border-zinc-800 bg-black/80 p-3 text-xs sm:text-sm text-cyan-300 placeholder-zinc-700 focus:border-cyan-400 focus:outline-none leading-relaxed"
+              className="w-full font-mono rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs sm:text-sm text-cyan-800 placeholder-slate-400 focus:border-cyan-600 dark:border-zinc-800 dark:bg-black/80 dark:text-cyan-300 dark:placeholder-zinc-700 dark:focus:border-cyan-400 focus:outline-none leading-relaxed"
               spellCheck={false}
             />
           </div>
@@ -381,7 +381,7 @@ function RenderBlockSpecificInputs({
         <div className="space-y-3">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="sm:col-span-2">
-              <label className="block text-[11px] font-mono text-zinc-500 mb-1">
+              <label className="block text-[11px] font-mono text-slate-500 dark:text-zinc-500 mb-1">
                 COMMAND
               </label>
               <input
@@ -389,11 +389,11 @@ function RenderBlockSpecificInputs({
                 value={data.command || ""}
                 onChange={(e) => updateData({ command: e.target.value })}
                 placeholder="e.g. docker run -d -p 8080:80 nginx:alpine"
-                className="w-full font-mono rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-white placeholder-zinc-600 focus:border-cyan-400 focus:outline-none"
+                className="w-full font-mono rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-zinc-950 placeholder-slate-400 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:placeholder-zinc-600 dark:focus:border-cyan-400 focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-[11px] font-mono text-zinc-500 mb-1">
+              <label className="block text-[11px] font-mono text-slate-500 dark:text-zinc-500 mb-1">
                 WORKING DIRECTORY (OPTIONAL)
               </label>
               <input
@@ -401,12 +401,12 @@ function RenderBlockSpecificInputs({
                 value={data.cwd || ""}
                 onChange={(e) => updateData({ cwd: e.target.value })}
                 placeholder="e.g. ~/projects"
-                className="w-full font-mono rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-white placeholder-zinc-600 focus:border-cyan-400 focus:outline-none"
+                className="w-full font-mono rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-zinc-950 placeholder-slate-400 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:placeholder-zinc-600 dark:focus:border-cyan-400 focus:outline-none"
               />
             </div>
           </div>
           <div>
-            <label className="block text-[11px] font-mono text-zinc-500 mb-1">
+            <label className="block text-[11px] font-mono text-slate-500 dark:text-zinc-500 mb-1">
               DESCRIPTION / INSTRUCTION
             </label>
             <input
@@ -414,7 +414,7 @@ function RenderBlockSpecificInputs({
               value={data.description || ""}
               onChange={(e) => updateData({ description: e.target.value })}
               placeholder="e.g. Start background nginx container mapping port 8080"
-              className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-zinc-300 placeholder-zinc-600 focus:border-cyan-400 focus:outline-none"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-slate-700 placeholder-slate-400 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:placeholder-zinc-600 dark:focus:border-cyan-400 focus:outline-none"
             />
           </div>
         </div>
@@ -430,14 +430,14 @@ function RenderBlockSpecificInputs({
             value={data.command || ""}
             onChange={(e) => updateData({ command: e.target.value })}
             placeholder="Invoked command (e.g. esptool.py flash_id)"
-            className="w-full font-mono rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-zinc-300 placeholder-zinc-600 focus:border-cyan-400 focus:outline-none"
+            className="w-full font-mono rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-zinc-900 placeholder-slate-400 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:placeholder-zinc-600 dark:focus:border-cyan-400 focus:outline-none"
           />
           <textarea
             rows={5}
             value={data.output || ""}
             onChange={(e) => updateData({ output: e.target.value })}
             placeholder="Paste console output or execution logs..."
-            className="w-full font-mono rounded-xl border border-zinc-800 bg-black/80 p-3 text-xs text-emerald-400 placeholder-zinc-700 focus:border-cyan-400 focus:outline-none"
+            className="w-full font-mono rounded-xl border border-slate-300 bg-slate-900 p-3 text-xs text-emerald-400 placeholder-slate-500 focus:border-cyan-600 dark:border-zinc-800 dark:bg-black/80 dark:placeholder-zinc-700 dark:focus:border-cyan-400 focus:outline-none"
             spellCheck={false}
           />
         </div>
@@ -461,14 +461,14 @@ function RenderBlockSpecificInputs({
             value={data.title || ""}
             onChange={(e) => updateData({ title: e.target.value })}
             placeholder={`Custom title (Optional, defaults to ${block.type.toUpperCase()})`}
-            className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-white placeholder-zinc-600 focus:border-cyan-400 focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-zinc-950 placeholder-slate-400 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:placeholder-zinc-600 dark:focus:border-cyan-400 focus:outline-none"
           />
           <textarea
             rows={3}
             value={data.text || ""}
             onChange={(e) => updateData({ text: e.target.value })}
             placeholder="Alert or callout description..."
-            className="w-full rounded-xl border border-zinc-800 bg-zinc-900 p-3 text-sm text-white placeholder-zinc-600 focus:border-cyan-400 focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-zinc-950 placeholder-slate-400 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:placeholder-zinc-600 dark:focus:border-cyan-400 focus:outline-none"
           />
         </div>
       );
@@ -480,7 +480,7 @@ function RenderBlockSpecificInputs({
         <div className="space-y-3">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="sm:col-span-2">
-              <label className="block text-[11px] font-mono text-zinc-500 mb-1">
+              <label className="block text-[11px] font-mono text-slate-500 dark:text-zinc-500 mb-1">
                 TERM
               </label>
               <input
@@ -488,11 +488,11 @@ function RenderBlockSpecificInputs({
                 value={data.term || ""}
                 onChange={(e) => updateData({ term: e.target.value })}
                 placeholder="e.g. Idempotency or SPI"
-                className="w-full font-mono rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-white placeholder-zinc-600 focus:border-cyan-400 focus:outline-none"
+                className="w-full font-mono rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-zinc-950 placeholder-slate-400 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:placeholder-zinc-600 dark:focus:border-cyan-400 focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-[11px] font-mono text-zinc-500 mb-1">
+              <label className="block text-[11px] font-mono text-slate-500 dark:text-zinc-500 mb-1">
                 CONTEXT / DOMAIN
               </label>
               <input
@@ -500,12 +500,12 @@ function RenderBlockSpecificInputs({
                 value={data.context || ""}
                 onChange={(e) => updateData({ context: e.target.value })}
                 placeholder="e.g. Distributed Systems or Embedded"
-                className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-white placeholder-zinc-600 focus:border-cyan-400 focus:outline-none"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-zinc-950 placeholder-slate-400 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:placeholder-zinc-600 dark:focus:border-cyan-400 focus:outline-none"
               />
             </div>
           </div>
           <div>
-            <label className="block text-[11px] font-mono text-zinc-500 mb-1">
+            <label className="block text-[11px] font-mono text-slate-500 dark:text-zinc-500 mb-1">
               DEFINITION
             </label>
             <textarea
@@ -513,7 +513,7 @@ function RenderBlockSpecificInputs({
               value={data.definition || ""}
               onChange={(e) => updateData({ definition: e.target.value })}
               placeholder="Precise technical definition explaining what this term means..."
-              className="w-full rounded-xl border border-zinc-800 bg-zinc-900 p-3 text-sm text-white placeholder-zinc-600 focus:border-cyan-400 focus:outline-none"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-zinc-950 placeholder-slate-400 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:placeholder-zinc-600 dark:focus:border-cyan-400 focus:outline-none"
             />
           </div>
         </div>
@@ -530,24 +530,24 @@ function RenderBlockSpecificInputs({
             value={data.title || ""}
             onChange={(e) => updateData({ title: e.target.value })}
             placeholder="Concept Title (e.g. Containers vs Virtual Machines)"
-            className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-2 text-sm text-white placeholder-zinc-600 focus:border-cyan-400 focus:outline-none font-bold"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-zinc-950 placeholder-slate-400 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:placeholder-zinc-600 dark:focus:border-cyan-400 focus:outline-none font-bold"
           />
           <textarea
             rows={3}
             value={data.explanation || ""}
             onChange={(e) => updateData({ explanation: e.target.value })}
             placeholder="Deep technical explanation..."
-            className="w-full rounded-xl border border-zinc-800 bg-zinc-900 p-3 text-sm text-white placeholder-zinc-600 focus:border-cyan-400 focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-zinc-950 placeholder-slate-400 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:placeholder-zinc-600 dark:focus:border-cyan-400 focus:outline-none"
           />
           <input
             type="text"
             value={data.analogy || ""}
             onChange={(e) => updateData({ analogy: e.target.value })}
             placeholder="Mental Model / Analogy (e.g. Think of a VM as a full house and a container as a furnished apartment)"
-            className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-amber-200 placeholder-zinc-600 focus:border-cyan-400 focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-amber-700 placeholder-slate-400 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-amber-200 dark:placeholder-zinc-600 dark:focus:border-cyan-400 focus:outline-none"
           />
           <div>
-            <label className="block text-[11px] font-mono text-zinc-500 mb-1">
+            <label className="block text-[11px] font-mono text-slate-500 dark:text-zinc-500 mb-1">
               KEY POINTS (ONE PER LINE)
             </label>
             <textarea
@@ -562,7 +562,7 @@ function RenderBlockSpecificInputs({
                 })
               }
               placeholder="Shares host OS kernel\nStarts in milliseconds\nIsolated user namespaces"
-              className="w-full rounded-xl border border-zinc-800 bg-zinc-900 p-3 text-xs text-zinc-300 placeholder-zinc-600 focus:border-cyan-400 focus:outline-none"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-700 placeholder-slate-400 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:placeholder-zinc-600 dark:focus:border-cyan-400 focus:outline-none"
             />
           </div>
         </div>
@@ -575,18 +575,18 @@ function RenderBlockSpecificInputs({
         <div className="space-y-3">
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
             <div>
-              <label className="block text-[11px] font-mono text-zinc-500 mb-1">
+              <label className="block text-[11px] font-mono text-slate-500 dark:text-zinc-500 mb-1">
                 STEP #
               </label>
               <input
                 type="number"
                 value={data.stepNumber || 1}
                 onChange={(e) => updateData({ stepNumber: Number(e.target.value) || 1 })}
-                className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-white focus:border-cyan-400 focus:outline-none"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-zinc-950 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:focus:border-cyan-400 focus:outline-none"
               />
             </div>
             <div className="sm:col-span-3">
-              <label className="block text-[11px] font-mono text-zinc-500 mb-1">
+              <label className="block text-[11px] font-mono text-slate-500 dark:text-zinc-500 mb-1">
                 STEP TITLE
               </label>
               <input
@@ -594,7 +594,7 @@ function RenderBlockSpecificInputs({
                 value={data.title || ""}
                 onChange={(e) => updateData({ title: e.target.value })}
                 placeholder="e.g. Install ESP-IDF Toolchain or Create Dockerfile"
-                className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-white placeholder-zinc-600 focus:border-cyan-400 focus:outline-none"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-zinc-950 placeholder-slate-400 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:placeholder-zinc-600 dark:focus:border-cyan-400 focus:outline-none"
               />
             </div>
           </div>
@@ -604,18 +604,18 @@ function RenderBlockSpecificInputs({
             value={data.description || ""}
             onChange={(e) => updateData({ description: e.target.value })}
             placeholder="Step instructions and guidance..."
-            className="w-full rounded-xl border border-zinc-800 bg-zinc-900 p-3 text-sm text-white placeholder-zinc-600 focus:border-cyan-400 focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-zinc-950 placeholder-slate-400 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:placeholder-zinc-600 dark:focus:border-cyan-400 focus:outline-none"
           />
 
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <label className="text-[11px] font-mono text-zinc-500">
+              <label className="text-[11px] font-mono text-slate-500 dark:text-zinc-500">
                 OPTIONAL STEP CODE / COMMAND
               </label>
               <select
                 value={data.language || "bash"}
                 onChange={(e) => updateData({ language: e.target.value })}
-                className="rounded-lg border border-zinc-800 bg-zinc-900 px-2 py-0.5 text-[11px] text-zinc-300 focus:outline-none"
+                className="rounded-lg border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] text-slate-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 focus:outline-none"
               >
                 {PROGRAMMING_LANGUAGES.map((l) => (
                   <option key={l} value={l}>
@@ -629,7 +629,7 @@ function RenderBlockSpecificInputs({
               value={data.code || ""}
               onChange={(e) => updateData({ code: e.target.value })}
               placeholder="e.g. git clone --recursive https://github.com/espressif/esp-idf.git"
-              className="w-full font-mono rounded-xl border border-zinc-800 bg-black/70 p-2.5 text-xs text-cyan-300 placeholder-zinc-700 focus:border-cyan-400 focus:outline-none"
+              className="w-full font-mono rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-xs text-cyan-800 placeholder-slate-400 focus:border-cyan-600 dark:border-zinc-800 dark:bg-black/70 dark:text-cyan-300 dark:placeholder-zinc-700 dark:focus:border-cyan-400 focus:outline-none"
               spellCheck={false}
             />
           </div>
@@ -668,19 +668,19 @@ function RenderBlockSpecificInputs({
                 type="checkbox"
                 checked={Boolean(item.done)}
                 onChange={(e) => updateItem(idx, { done: e.target.checked })}
-                className="h-4 w-4 rounded border-zinc-700 bg-zinc-800 text-emerald-400 focus:ring-0"
+                className="h-4 w-4 rounded border-slate-300 bg-white text-emerald-600 dark:border-zinc-700 dark:bg-zinc-800 dark:text-emerald-400 focus:ring-0"
               />
               <input
                 type="text"
                 value={item.text || ""}
                 onChange={(e) => updateItem(idx, { text: e.target.value })}
                 placeholder={`Task / Requirement item #${idx + 1}`}
-                className="flex-1 rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-white placeholder-zinc-600 focus:border-cyan-400 focus:outline-none"
+                className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-zinc-950 placeholder-slate-400 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:placeholder-zinc-600 dark:focus:border-cyan-400 focus:outline-none"
               />
               <button
                 type="button"
                 onClick={() => removeItem(idx)}
-                className="h-7 w-7 rounded-lg border border-red-500/20 text-xs text-red-400 hover:bg-red-500/10"
+                className="h-7 w-7 rounded-lg border border-red-200 text-xs text-red-600 hover:bg-red-50 dark:border-red-500/20 dark:text-red-400 dark:hover:bg-red-500/10"
               >
                 ✕
               </button>
@@ -689,7 +689,7 @@ function RenderBlockSpecificInputs({
           <button
             type="button"
             onClick={addItem}
-            className="rounded-xl border border-zinc-800 bg-zinc-900/60 px-3 py-1.5 text-xs font-semibold text-zinc-300 hover:border-cyan-500/40 hover:text-white transition"
+            className="rounded-xl border border-slate-200 bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-cyan-500/40 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-300 dark:hover:border-cyan-500/40 dark:hover:text-white transition"
           >
             + Add Checklist Item
           </button>
@@ -713,14 +713,14 @@ function RenderBlockSpecificInputs({
               value={data.caption || ""}
               onChange={(e) => updateData({ caption: e.target.value })}
               placeholder="Caption (e.g. ESP32 DevKit V1 Pinout Diagram)"
-              className="rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-white placeholder-zinc-600 focus:border-cyan-400 focus:outline-none"
+              className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-zinc-950 placeholder-slate-400 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:placeholder-zinc-600 dark:focus:border-cyan-400 focus:outline-none"
             />
             <input
               type="text"
               value={data.alt || ""}
               onChange={(e) => updateData({ alt: e.target.value })}
               placeholder="Alt text for accessibility"
-              className="rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-white placeholder-zinc-600 focus:border-cyan-400 focus:outline-none"
+              className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-zinc-950 placeholder-slate-400 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:placeholder-zinc-600 dark:focus:border-cyan-400 focus:outline-none"
             />
           </div>
         </div>
@@ -759,14 +759,14 @@ function RenderBlockSpecificInputs({
             {images.map((img, idx) => (
               <div
                 key={img.id || idx}
-                className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-3 space-y-2"
+                className="rounded-xl border border-slate-200 bg-slate-50 dark:border-zinc-800 dark:bg-zinc-900/50 p-3 space-y-2"
               >
-                <div className="flex justify-between items-center text-xs font-mono text-zinc-400">
+                <div className="flex justify-between items-center text-xs font-mono text-slate-600 dark:text-zinc-400">
                   <span>Image #{idx + 1}</span>
                   <button
                     type="button"
                     onClick={() => removeGalleryImg(idx)}
-                    className="text-red-400 hover:text-red-300"
+                    className="text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300"
                   >
                     Remove
                   </button>
@@ -782,7 +782,7 @@ function RenderBlockSpecificInputs({
                   value={img.caption || ""}
                   onChange={(e) => updateGalleryImg(idx, { caption: e.target.value })}
                   placeholder="Caption..."
-                  className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-1 text-xs text-white placeholder-zinc-600 focus:border-cyan-400 focus:outline-none"
+                  className="w-full rounded-xl border border-slate-200 bg-white px-3 py-1 text-xs text-zinc-950 placeholder-slate-400 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:placeholder-zinc-600 dark:focus:border-cyan-400 focus:outline-none"
                 />
               </div>
             ))}
@@ -791,7 +791,7 @@ function RenderBlockSpecificInputs({
           <button
             type="button"
             onClick={addGalleryImage}
-            className="rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs font-semibold text-zinc-300 hover:border-cyan-500/40 hover:text-white transition"
+            className="rounded-xl border border-slate-200 bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-cyan-500/40 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-cyan-500/40 dark:hover:text-white transition"
           >
             + Add Gallery Image
           </button>
@@ -808,21 +808,21 @@ function RenderBlockSpecificInputs({
             value={data.title || ""}
             onChange={(e) => updateData({ title: e.target.value })}
             placeholder="Link Title (e.g. Official Docker Documentation)"
-            className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-white placeholder-zinc-600 focus:border-cyan-400 focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-zinc-950 placeholder-slate-400 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:placeholder-zinc-600 dark:focus:border-cyan-400 focus:outline-none"
           />
           <input
             type="text"
             value={data.url || ""}
             onChange={(e) => updateData({ url: e.target.value })}
             placeholder="URL (e.g. https://docs.docker.com/engine/reference/)"
-            className="w-full font-mono rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-cyan-300 placeholder-zinc-600 focus:border-cyan-400 focus:outline-none"
+            className="w-full font-mono rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-cyan-700 placeholder-slate-400 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-cyan-300 dark:placeholder-zinc-600 dark:focus:border-cyan-400 focus:outline-none"
           />
           <input
             type="text"
             value={data.description || ""}
             onChange={(e) => updateData({ description: e.target.value })}
             placeholder="Short description of what the user will find at this link"
-            className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-zinc-400 placeholder-zinc-600 focus:border-cyan-400 focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-slate-600 placeholder-slate-400 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:placeholder-zinc-600 dark:focus:border-cyan-400 focus:outline-none"
           />
         </div>
       );
@@ -838,14 +838,14 @@ function RenderBlockSpecificInputs({
               value={data.title || ""}
               onChange={(e) => updateData({ title: e.target.value })}
               placeholder="Title (e.g. RFC 7231: HTTP/1.1 Semantics and Content)"
-              className="rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-white placeholder-zinc-600 focus:border-cyan-400 focus:outline-none"
+              className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-zinc-950 placeholder-slate-400 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:placeholder-zinc-600 dark:focus:border-cyan-400 focus:outline-none"
             />
             <input
               type="text"
               value={data.url || ""}
               onChange={(e) => updateData({ url: e.target.value })}
               placeholder="Citation link (e.g. https://datatracker.ietf.org/...)"
-              className="font-mono rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-cyan-300 placeholder-zinc-600 focus:border-cyan-400 focus:outline-none"
+              className="font-mono rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-cyan-700 placeholder-slate-400 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-cyan-300 dark:placeholder-zinc-600 dark:focus:border-cyan-400 focus:outline-none"
             />
           </div>
           <input
@@ -853,7 +853,7 @@ function RenderBlockSpecificInputs({
             value={data.citation || ""}
             onChange={(e) => updateData({ citation: e.target.value })}
             placeholder="Citation text (e.g. Fielding, R., et al., IETF, June 2014)"
-            className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-zinc-400 placeholder-zinc-600 focus:border-cyan-400 focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-slate-600 placeholder-slate-400 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:placeholder-zinc-600 dark:focus:border-cyan-400 focus:outline-none"
           />
         </div>
       );
@@ -869,14 +869,14 @@ function RenderBlockSpecificInputs({
               value={data.title || ""}
               onChange={(e) => updateData({ title: e.target.value })}
               placeholder="Related Topic Title (e.g. Docker Compose Multi-Container)"
-              className="rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-white placeholder-zinc-600 focus:border-cyan-400 focus:outline-none"
+              className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-zinc-950 placeholder-slate-400 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:placeholder-zinc-600 dark:focus:border-cyan-400 focus:outline-none"
             />
             <input
               type="text"
               value={data.slug || ""}
               onChange={(e) => updateData({ slug: e.target.value })}
               placeholder="Topic slug (e.g. docker-compose-intro)"
-              className="font-mono rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-white placeholder-zinc-600 focus:border-cyan-400 focus:outline-none"
+              className="font-mono rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-zinc-950 placeholder-slate-400 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:placeholder-zinc-600 dark:focus:border-cyan-400 focus:outline-none"
             />
           </div>
           <input
@@ -884,7 +884,7 @@ function RenderBlockSpecificInputs({
             value={data.description || ""}
             onChange={(e) => updateData({ description: e.target.value })}
             placeholder="Why should the reader explore this next?"
-            className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-zinc-400 placeholder-zinc-600 focus:border-cyan-400 focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-slate-600 placeholder-slate-400 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:placeholder-zinc-600 dark:focus:border-cyan-400 focus:outline-none"
           />
         </div>
       );
@@ -898,7 +898,7 @@ function RenderBlockSpecificInputs({
           value={data.markdown || ""}
           onChange={(e) => updateData({ markdown: e.target.value })}
           placeholder="Write raw markdown..."
-          className="w-full font-mono rounded-xl border border-zinc-800 bg-zinc-900 p-3 text-xs text-white placeholder-zinc-600 focus:border-cyan-400 focus:outline-none leading-relaxed"
+          className="w-full font-mono rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-zinc-950 placeholder-slate-400 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:placeholder-zinc-600 dark:focus:border-cyan-400 focus:outline-none leading-relaxed"
         />
       );
     }
@@ -995,7 +995,7 @@ function TableBlockEditor({
   return (
     <div className="space-y-4">
       <div>
-        <label className="block text-[11px] font-mono text-zinc-400 mb-1">
+        <label className="block text-[11px] font-mono text-slate-600 dark:text-zinc-400 mb-1">
           TABLE CAPTION / TITLE (OPTIONAL)
         </label>
         <input
@@ -1003,17 +1003,17 @@ function TableBlockEditor({
           value={data.caption || ""}
           onChange={(e) => updateData({ caption: e.target.value })}
           placeholder="e.g. HTTP Methods vs Idempotency & Safety"
-          className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-white placeholder-zinc-600 focus:border-cyan-400 focus:outline-none"
+          className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-zinc-950 placeholder-slate-400 focus:border-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:placeholder-zinc-600 dark:focus:border-cyan-400 focus:outline-none"
         />
       </div>
 
-      <div className="rounded-2xl border border-zinc-800 bg-black/50 p-4 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800/80 pb-2.5">
+      <div className="rounded-2xl border border-slate-200 bg-slate-50 dark:border-zinc-800 dark:bg-black/50 p-4 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-zinc-800/80 pb-2.5">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase tracking-wider">
+            <span className="text-xs font-mono font-bold text-cyan-700 dark:text-cyan-400 uppercase tracking-wider">
               Structured Table Matrix
             </span>
-            <span className="text-[11px] font-mono text-zinc-500">
+            <span className="text-[11px] font-mono text-slate-500 dark:text-zinc-500">
               ({headers.length} cols × {rows.length} rows)
             </span>
           </div>
@@ -1022,7 +1022,7 @@ function TableBlockEditor({
             <button
               type="button"
               onClick={handleAddColumn}
-              className="inline-flex items-center gap-1 rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1 text-[11px] font-mono font-semibold text-cyan-400 hover:bg-cyan-500/20 hover:border-cyan-500/50 transition cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-lg border border-cyan-200 bg-cyan-50 px-2.5 py-1 text-[11px] font-mono font-semibold text-cyan-700 hover:bg-cyan-100 dark:border-cyan-500/30 dark:bg-cyan-500/10 dark:text-cyan-400 dark:hover:bg-cyan-500/20 dark:hover:border-cyan-500/50 transition cursor-pointer"
             >
               <span>+</span>
               <span>Add Column</span>
@@ -1030,7 +1030,7 @@ function TableBlockEditor({
             <button
               type="button"
               onClick={handleAddRow}
-              className="inline-flex items-center gap-1 rounded-lg border border-zinc-700 bg-zinc-900 px-2.5 py-1 text-[11px] font-mono font-semibold text-zinc-300 hover:text-white hover:border-zinc-600 transition cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-mono font-semibold text-slate-700 hover:text-zinc-950 hover:border-slate-300 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:text-white dark:hover:border-zinc-600 transition cursor-pointer"
             >
               <span>+</span>
               <span>Add Row</span>
@@ -1038,11 +1038,11 @@ function TableBlockEditor({
           </div>
         </div>
 
-        <div className="overflow-x-auto rounded-xl border border-zinc-800 bg-zinc-950">
+        <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white dark:border-zinc-800 dark:bg-zinc-950">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-zinc-800 bg-zinc-900/80">
-                <th className="w-10 px-3 py-2 text-center font-mono text-[10px] text-zinc-500 uppercase select-none">
+              <tr className="border-b border-slate-200 bg-slate-100 dark:border-zinc-800 dark:bg-zinc-900/80">
+                <th className="w-10 px-3 py-2 text-center font-mono text-[10px] text-slate-500 dark:text-zinc-500 uppercase select-none">
                   #
                 </th>
                 {headers.map((h, colIdx) => (
@@ -1053,13 +1053,13 @@ function TableBlockEditor({
                         value={h}
                         onChange={(e) => handleHeaderChange(colIdx, e.target.value)}
                         placeholder={`Column ${colIdx + 1}`}
-                        className="w-full rounded-lg border border-zinc-700/80 bg-zinc-900 px-2.5 py-1 text-xs font-bold text-white placeholder-zinc-500 focus:border-cyan-400 focus:outline-none"
+                        className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-bold text-zinc-950 placeholder-slate-400 focus:border-cyan-600 dark:border-zinc-700/80 dark:bg-zinc-900 dark:text-white dark:placeholder-zinc-500 dark:focus:border-cyan-400 focus:outline-none"
                       />
                       {headers.length > 1 && (
                         <button
                           type="button"
                           onClick={() => handleRemoveColumn(colIdx)}
-                          className="h-6 w-6 rounded flex items-center justify-center text-zinc-500 hover:text-red-400 hover:bg-red-500/10 transition text-xs cursor-pointer"
+                          className="h-6 w-6 rounded flex items-center justify-center text-slate-400 hover:text-red-600 hover:bg-red-50 dark:text-zinc-500 dark:hover:text-red-400 dark:hover:bg-red-500/10 transition text-xs cursor-pointer"
                           title="Delete column"
                         >
                           ✕
@@ -1068,15 +1068,15 @@ function TableBlockEditor({
                     </div>
                   </th>
                 ))}
-                <th className="w-10 px-2 py-2 text-center font-mono text-[10px] text-zinc-500 select-none">
+                <th className="w-10 px-2 py-2 text-center font-mono text-[10px] text-slate-500 dark:text-zinc-500 select-none">
                   Del
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-zinc-800/60">
+            <tbody className="divide-y divide-slate-200 dark:divide-zinc-800/60">
               {rows.map((row, rowIdx) => (
-                <tr key={rowIdx} className="hover:bg-zinc-900/30 transition">
-                  <td className="px-3 py-2 text-center font-mono text-[11px] text-zinc-500 select-none">
+                <tr key={rowIdx} className="hover:bg-slate-50 dark:hover:bg-zinc-900/30 transition">
+                  <td className="px-3 py-2 text-center font-mono text-[11px] text-slate-500 dark:text-zinc-500 select-none">
                     {rowIdx + 1}
                   </td>
                   {headers.map((_, colIdx) => (
@@ -1086,7 +1086,7 @@ function TableBlockEditor({
                         value={row[colIdx] || ""}
                         onChange={(e) => handleCellChange(rowIdx, colIdx, e.target.value)}
                         placeholder="Cell value (commas allowed)..."
-                        className="w-full rounded-lg border border-zinc-800 bg-zinc-900/70 px-2.5 py-1.5 text-xs text-zinc-200 placeholder-zinc-700 focus:border-cyan-400 focus:bg-zinc-900 focus:outline-none"
+                        className="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs text-zinc-900 placeholder-slate-400 focus:border-cyan-600 focus:bg-white dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-200 dark:placeholder-zinc-700 dark:focus:border-cyan-400 dark:focus:bg-zinc-900 focus:outline-none"
                       />
                     </td>
                   ))}
@@ -1094,7 +1094,7 @@ function TableBlockEditor({
                     <button
                       type="button"
                       onClick={() => handleRemoveRow(rowIdx)}
-                      className="h-6 w-6 rounded inline-flex items-center justify-center text-zinc-500 hover:text-red-400 hover:bg-red-500/10 transition text-xs cursor-pointer"
+                      className="h-6 w-6 rounded inline-flex items-center justify-center text-slate-400 hover:text-red-600 hover:bg-red-50 dark:text-zinc-500 dark:hover:text-red-400 dark:hover:bg-red-500/10 transition text-xs cursor-pointer"
                       title="Delete row"
                     >
                       ✕
@@ -1106,14 +1106,14 @@ function TableBlockEditor({
           </table>
         </div>
 
-        <div className="flex items-center justify-between text-[11px] font-mono text-zinc-500 pt-1">
+        <div className="flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-zinc-500 pt-1">
           <span>
             Tip: Commas, quotes, and punctuation inside cell values are preserved cleanly.
           </span>
           <button
             type="button"
             onClick={handleAddRow}
-            className="text-cyan-400 hover:underline cursor-pointer"
+            className="text-cyan-600 dark:text-cyan-400 hover:underline cursor-pointer"
           >
             + Add another row
           </button>

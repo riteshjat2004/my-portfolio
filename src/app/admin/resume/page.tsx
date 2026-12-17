@@ -95,35 +95,35 @@ export default function ResumePage() {
   }
 
   return (
-    <main className="min-h-screen bg-black p-6 text-white sm:p-10">
+    <main className="min-h-screen bg-slate-50 text-zinc-950 dark:bg-black dark:text-white p-6 sm:p-10 transition-colors duration-200">
       <div className="mx-auto max-w-4xl">
         <h1 className="text-4xl font-bold">Resume Management</h1>
-        <p className="mt-3 text-zinc-400">
+        <p className="mt-3 text-slate-600 dark:text-zinc-400">
           Upload and update the resume that appears on the public portfolio.
         </p>
 
         {success && (
-          <div className="mt-6 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-emerald-400">
+          <div className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 p-4 dark:text-emerald-400">
             {success}
           </div>
         )}
 
         {error && (
-          <div className="mt-6 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-red-400">
+          <div className="mt-6 rounded-xl border border-red-200 bg-red-50 text-red-700 dark:border-red-500/30 dark:bg-red-500/10 p-4 dark:text-red-400">
             {error}
           </div>
         )}
 
-        <div className="mt-8 rounded-2xl border border-zinc-800 bg-zinc-950/80 p-6">
+        <div className="mt-8 rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-950/80 dark:shadow-none p-6">
           <h2 className="text-2xl font-semibold">Current Resume Status</h2>
 
           {loading ? (
-            <p className="mt-4 text-zinc-400">Loading resume details...</p>
+            <p className="mt-4 text-slate-500 dark:text-zinc-400">Loading resume details...</p>
           ) : resume?.resumeUrl ? (
             <div className="mt-5 space-y-3">
-              <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4">
-                <p className="text-sm font-medium text-emerald-400">Active resume</p>
-                <p className="mt-2 text-lg font-semibold text-white">
+              <div className="rounded-xl border border-emerald-200 bg-emerald-50 dark:border-emerald-500/30 dark:bg-emerald-500/10 p-4">
+                <p className="text-sm font-medium text-emerald-700 dark:text-emerald-400">Active resume</p>
+                <p className="mt-2 text-lg font-semibold text-zinc-950 dark:text-white">
                   {resume.resumeFileName || "Resume PDF"}
                 </p>
               </div>
@@ -132,13 +132,13 @@ export default function ResumePage() {
                 href="/resume"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex rounded-lg border border-cyan-400/40 px-4 py-2 text-sm font-medium text-cyan-400 transition hover:bg-cyan-400/10"
+                className="inline-flex rounded-lg border border-cyan-600/40 text-cyan-700 hover:bg-cyan-50 dark:border-cyan-400/40 px-4 py-2 text-sm font-medium dark:text-cyan-400 transition dark:hover:bg-cyan-400/10"
               >
                 Preview Resume
               </a>
             </div>
           ) : (
-            <div className="mt-5 rounded-xl border border-zinc-800 bg-zinc-900/70 p-4 text-zinc-400">
+            <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50 text-slate-500 dark:border-zinc-800 dark:bg-zinc-900/70 p-4 dark:text-zinc-400">
               No resume has been uploaded yet.
             </div>
           )}
@@ -146,10 +146,10 @@ export default function ResumePage() {
 
         <form
           onSubmit={handleUpload}
-          className="mt-8 rounded-2xl border border-zinc-800 bg-zinc-950/80 p-6"
+          className="mt-8 rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-950/80 dark:shadow-none p-6"
         >
           <h2 className="text-2xl font-semibold">Upload PDF Resume</h2>
-          <p className="mt-2 text-sm text-zinc-400">
+          <p className="mt-2 text-sm text-slate-600 dark:text-zinc-400">
             PDF only • Maximum size 5MB • Uploading replaces the current resume.
           </p>
 
@@ -157,11 +157,11 @@ export default function ResumePage() {
             type="file"
             accept="application/pdf"
             onChange={handleFileChange}
-            className="mt-6 block w-full cursor-pointer rounded-xl border border-zinc-700 bg-zinc-900 p-3 text-sm text-zinc-300"
+            className="mt-6 block w-full cursor-pointer rounded-xl border border-slate-300 bg-slate-50 text-slate-700 dark:border-zinc-700 dark:bg-zinc-900 p-3 text-sm dark:text-zinc-300"
           />
 
           {selectedFile && (
-            <p className="mt-3 text-sm text-zinc-400">
+            <p className="mt-3 text-sm text-slate-600 dark:text-zinc-400">
               Selected: {selectedFile.name}
             </p>
           )}
@@ -170,7 +170,7 @@ export default function ResumePage() {
             <button
               type="submit"
               disabled={uploading || !selectedFile}
-              className="rounded-xl bg-cyan-400 px-5 py-3 font-semibold text-black transition disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white dark:bg-cyan-400 dark:hover:bg-cyan-300 dark:text-black px-5 py-3 font-semibold transition disabled:cursor-not-allowed disabled:opacity-50"
             >
               {uploading ? "Uploading..." : resume?.resumeUrl ? "Replace Resume" : "Upload Resume"}
             </button>
@@ -182,7 +182,7 @@ export default function ResumePage() {
                 setError("");
                 setSuccess("");
               }}
-              className="rounded-xl border border-zinc-700 px-5 py-3 font-semibold text-zinc-300 transition hover:bg-zinc-800"
+              className="rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 dark:border-zinc-700 px-5 py-3 font-semibold dark:text-zinc-300 transition dark:hover:bg-zinc-800"
             >
               Clear
             </button>

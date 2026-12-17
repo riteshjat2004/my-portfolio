@@ -61,11 +61,11 @@ export default function Navbar() {
   };
 
   return (
-    <header className="w-full sticky top-0 z-50 border-b border-zinc-800 bg-black/70 backdrop-blur-xl relative">
+    <header className="w-full sticky top-0 z-50 border-b border-slate-200 bg-white/85 dark:border-zinc-800 dark:bg-black/70 backdrop-blur-xl relative transition-colors duration-200">
       {/* Top Edge Navigation Progress Bar for Immediate Feedback */}
       {pendingHref && (
         <div className="absolute top-0 left-0 right-0 h-[2px] overflow-hidden pointer-events-none z-50">
-          <div className="h-full w-full bg-gradient-to-r from-transparent via-cyan-400 to-transparent animate-pulse" />
+          <div className="h-full w-full bg-gradient-to-r from-transparent via-cyan-600 dark:via-cyan-400 to-transparent animate-pulse" />
         </div>
       )}
 
@@ -73,9 +73,9 @@ export default function Navbar() {
         <Link
           href="/"
           onClick={handleLogoClick}
-          className="text-xl font-bold tracking-tight text-white hover:text-cyan-400 transition"
+          className="text-xl font-bold tracking-tight text-zinc-950 hover:text-cyan-600 dark:text-white dark:hover:text-cyan-400 transition"
         >
-          <span className="text-cyan-400">Ritesh</span>
+          <span className="text-cyan-600 dark:text-cyan-400">Home</span>
         </Link>
 
         {/* Desktop Navigation */}
@@ -102,16 +102,16 @@ export default function Navbar() {
                 onClick={(e) => handleNavLinkClick(e, link.href)}
                 className={`relative text-sm font-medium transition-all duration-300 ease-in-out flex items-center gap-1.5 ${
                   isPending
-                    ? "text-cyan-400 font-semibold"
+                    ? "text-cyan-600 dark:text-cyan-400 font-semibold"
                     : isActive
-                    ? "text-cyan-400 font-semibold"
-                    : "text-zinc-400 hover:text-cyan-400"
+                    ? "text-cyan-600 dark:text-cyan-400 font-semibold"
+                    : "text-slate-600 hover:text-cyan-600 dark:text-zinc-400 dark:hover:text-cyan-400"
                 }`}
               >
                 <span>{link.label}</span>
                 {isPending && (
                   <span
-                    className="inline-block h-1.5 w-1.5 rounded-full bg-cyan-400 animate-ping"
+                    className="inline-block h-1.5 w-1.5 rounded-full bg-cyan-600 dark:bg-cyan-400 animate-ping"
                     title="Opening..."
                   />
                 )}
@@ -124,13 +124,13 @@ export default function Navbar() {
             onClick={handleResumeClick}
             className={`rounded-lg border px-4 py-2 text-sm font-medium transition-all duration-300 ease-in-out flex items-center gap-1.5 ${
               pendingHref === "/resume"
-                ? "border-cyan-400 bg-cyan-400 text-black font-semibold"
-                : "border-cyan-400 text-cyan-400 hover:bg-cyan-400 hover:text-black"
+                ? "border-cyan-600 bg-cyan-600 text-white dark:border-cyan-400 dark:bg-cyan-400 dark:text-black font-semibold"
+                : "border-cyan-600 text-cyan-700 hover:bg-cyan-600 hover:text-white dark:border-cyan-400 dark:text-cyan-400 dark:hover:bg-cyan-400 dark:hover:text-black"
             }`}
           >
             <span>Resume</span>
             {pendingHref === "/resume" && (
-              <span className="inline-block h-1.5 w-1.5 rounded-full bg-black animate-ping" />
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-white dark:bg-black animate-ping" />
             )}
           </Link>
         </nav>
@@ -145,19 +145,19 @@ export default function Navbar() {
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5">
             {/* Top line */}
             <span
-              className={`block h-0.5 w-6 origin-center bg-zinc-300 transition-all duration-300 ease-in-out ${
+              className={`block h-0.5 w-6 origin-center bg-slate-700 dark:bg-zinc-300 transition-all duration-300 ease-in-out ${
                 isMenuOpen ? "translate-y-2 rotate-45" : ""
               }`}
             />
             {/* Middle line */}
             <span
-              className={`block h-0.5 w-6 bg-zinc-300 transition-all duration-300 ease-in-out ${
+              className={`block h-0.5 w-6 bg-slate-700 dark:bg-zinc-300 transition-all duration-300 ease-in-out ${
                 isMenuOpen ? "scale-x-0 opacity-0" : "scale-x-100 opacity-100"
               }`}
             />
             {/* Bottom line */}
             <span
-              className={`block h-0.5 w-6 origin-center bg-zinc-300 transition-all duration-300 ease-in-out ${
+              className={`block h-0.5 w-6 origin-center bg-slate-700 dark:bg-zinc-300 transition-all duration-300 ease-in-out ${
                 isMenuOpen ? "-translate-y-2 -rotate-45" : ""
               }`}
             />
@@ -167,7 +167,7 @@ export default function Navbar() {
 
       {/* Mobile Menu */}
       <nav
-        className={`border-t border-zinc-800 bg-black/90 backdrop-blur-xl transition-all duration-300 ease-in-out md:hidden overflow-hidden ${
+        className={`border-t border-slate-200 bg-white/95 dark:border-zinc-800 dark:bg-black/90 backdrop-blur-xl transition-all duration-300 ease-in-out md:hidden overflow-hidden ${
           isMenuOpen
             ? "max-h-80 opacity-100 visible"
             : "max-h-0 opacity-0 invisible"
@@ -191,10 +191,10 @@ export default function Navbar() {
                   onClick={(e) => handleNavLinkClick(e, link.href)}
                   className={`text-sm font-medium transition-all duration-300 ease-in-out flex items-center justify-between ${
                     isPending
-                      ? "text-cyan-400 font-semibold"
+                      ? "text-cyan-600 dark:text-cyan-400 font-semibold"
                       : isActive
-                      ? "text-cyan-400 font-semibold"
-                      : "text-zinc-400 hover:text-cyan-400"
+                      ? "text-cyan-600 dark:text-cyan-400 font-semibold"
+                      : "text-slate-600 hover:text-cyan-600 dark:text-zinc-400 dark:hover:text-cyan-400"
                   } ${
                     isMenuOpen
                       ? "translate-y-0 opacity-100"
@@ -206,7 +206,7 @@ export default function Navbar() {
                 >
                   <span>{link.label}</span>
                   {isPending && (
-                    <span className="text-xs font-mono text-cyan-400 animate-pulse">
+                    <span className="text-xs font-mono text-cyan-600 dark:text-cyan-400 animate-pulse">
                       Opening...
                     </span>
                   )}
@@ -217,10 +217,10 @@ export default function Navbar() {
             <Link
               href="/resume"
               onClick={handleResumeClick}
-              className={`inline-block w-fit rounded-lg border border-cyan-400 px-4 py-2 text-sm font-medium transition-all duration-300 ease-in-out ${
+              className={`inline-block w-fit rounded-lg border border-cyan-600 dark:border-cyan-400 px-4 py-2 text-sm font-medium transition-all duration-300 ease-in-out ${
                 pendingHref === "/resume"
-                  ? "bg-cyan-400 text-black font-semibold"
-                  : "text-cyan-400 hover:bg-cyan-400 hover:text-black"
+                  ? "bg-cyan-600 text-white dark:bg-cyan-400 dark:text-black font-semibold"
+                  : "text-cyan-700 hover:bg-cyan-600 hover:text-white dark:text-cyan-400 dark:hover:bg-cyan-400 dark:hover:text-black"
               } ${
                 isMenuOpen
                   ? "translate-y-0 opacity-100"
